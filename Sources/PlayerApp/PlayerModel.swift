@@ -68,7 +68,7 @@ enum LibraryTab: String, CaseIterable { case playlist = "Playlist", history = "H
     private(set) var mediaOnly = false
     private(set) var mediaOnlySeekBarHidden = false
     @ObservationIgnored private var mediaOnlyHideTimer: Timer?
-    @ObservationIgnored private var mediaOnlyPointerLeftAt: TimeInterval?
+    @ObservationIgnored private var mediaOnlyAutoHide = SeekBarAutoHide(timeout: 5)
     private(set) var mediaAspectRatio = 0.0
     @ObservationIgnored private var fullInterfaceSize: NSSize?
     @ObservationIgnored private var fullInterfaceMinimum: NSSize?
@@ -845,10 +845,9 @@ enum LibraryTab: String, CaseIterable { case playlist = "Playlist", history = "H
 
     private func trackMediaOnlyPointer() {
         mediaOnlyHideTimer?.invalidate()
-        mediaOnlyPointerLeftAt = nil
+        mediaOnlyAutoHide.reset(at: ProcessInfo.processInfo.systemUptime, pointerLocation: NSEvent.mouseLocation)
         mediaOnlySeekBarHidden = false
         guard mediaOnly else { return }
-        updateMediaOnlySeekBar()
         let timer = Timer(timeInterval: 0.1, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.updateMediaOnlySeekBar() }
         }
@@ -856,14 +855,30 @@ enum LibraryTab: String, CaseIterable { case playlist = "Playlist", history = "H
         RunLoop.main.add(timer, forMode: .common)
     }
 
+    private func isPointerOverPlayerWindow(_ location: NSPoint) -> Bool {
+        guard let window, window.isVisible, window.frame.contains(location) else { return false }
+        let topWindowNumber = NSWindow.windowNumber(at: location, belowWindowWithWindowNumber: 0)
+        return topWindowNumber == 0 || topWindowNumber == window.windowNumber
+    }
+
+    func recordMediaOnlyPointerActivity() {
+        guard mediaOnly else { return }
+        let location = NSEvent.mouseLocation
+        guard isPointerOverPlayerWindow(location) else { return }
+        mediaOnlyAutoHide.recordActivityOverPlayer(at: ProcessInfo.processInfo.systemUptime, pointerLocation: location)
+        if mediaOnlySeekBarHidden { mediaOnlySeekBarHidden = false }
+    }
+
     private func updateMediaOnlySeekBar() {
         let now = ProcessInfo.processInfo.systemUptime
-        if let window, window.isVisible, window.frame.contains(NSEvent.mouseLocation) {
-            mediaOnlyPointerLeftAt = nil
-        } else if mediaOnlyPointerLeftAt == nil {
-            mediaOnlyPointerLeftAt = now
-        }
-        let hidden = mediaOnlyPointerLeftAt.map { now - $0 >= 5 } ?? false
+        let location = NSEvent.mouseLocation
+        let overPlayer = isPointerOverPlayerWindow(location)
+        let hidden = mediaOnlyAutoHide.update(
+            pointerLocation: location,
+            overPlayer: overPlayer,
+            at: now,
+            keepVisible: scrubbing
+        )
         if mediaOnlySeekBarHidden != hidden { mediaOnlySeekBarHidden = hidden }
     }
 

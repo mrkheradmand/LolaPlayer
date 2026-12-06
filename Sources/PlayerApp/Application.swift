@@ -73,9 +73,19 @@ nonisolated final class PlayerMenu: NSMenu {
 final class PlayerWindow: NSWindow {
     var viewShortcut: ((NSEvent) -> Bool)?
     var pointerActivity: (() -> Void)?
+    private func isPointerOverWindow(_ event: NSEvent) -> Bool {
+        guard NSRect(origin: .zero, size: frame.size).contains(event.locationInWindow) else { return false }
+        guard event.locationInWindow != .zero else { return true }
+        let screenPoint = convertPoint(toScreen: event.locationInWindow)
+        let topWindowNumber = NSWindow.windowNumber(at: screenPoint, belowWindowWithWindowNumber: 0)
+        return topWindowNumber == 0 || topWindowNumber == windowNumber
+    }
+
     override func sendEvent(_ event: NSEvent) {
         if [.mouseMoved, .leftMouseDragged, .rightMouseDragged, .otherMouseDragged, .leftMouseDown, .rightMouseDown, .scrollWheel].contains(event.type) {
-            pointerActivity?()
+            if event.type != .mouseMoved || isPointerOverWindow(event) {
+                pointerActivity?()
+            }
         }
         if event.type == .keyDown, viewShortcut?(event) == true { return }
         super.sendEvent(event)
@@ -127,8 +137,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         window.collectionBehavior = [.fullScreenPrimary]; window.delegate = self
         window.acceptsMouseMovedEvents = true
         (window as? PlayerWindow)?.pointerActivity = { [weak self] in
-            guard let self, self.model.isFullScreen, !self.model.mediaOnly else { return }
-            self.model.revealFullScreenControls()
+            guard let self else { return }
+            if self.model.mediaOnly {
+                self.model.recordMediaOnlyPointerActivity()
+            } else if self.model.isFullScreen {
+                self.model.revealFullScreenControls()
+            }
         }
         window.center()
         if model.rememberWindowGeometry, !CommandLine.arguments.contains("--smoke-test"),

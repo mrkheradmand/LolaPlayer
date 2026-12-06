@@ -1,5 +1,19 @@
 # Lola Player versions
 
+## 1.25.1 (build 78) — 2026-12-06
+
+### Added
+
+- None
+
+### Modified
+
+- Updated seek bar auto-hide so the bar hides after five seconds without mouse movement over the player window, stays hidden when moving the mouse outside the player or over overlapping windows, and reappears immediately when the mouse moves over the player.
+
+### Removed
+
+- None
+
 ## 1.25.0 (build 77) — 2026-11-24
 
 ### Added

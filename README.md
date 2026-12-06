@@ -30,7 +30,7 @@ Playback keeps your Mac awake and prevents the screen saver until you pause or f
 
 Hide the last-played filename on the welcome screen in **Settings → General → Show last-played media name**. You can still resume with **Resume Last Media**.
 
-In full screen, playback controls and the pointer hide after five seconds without mouse movement. Move the mouse to show them again.
+In full screen, playback controls and the pointer hide after five seconds without mouse movement. Move the mouse over the player window to show them again; moving the mouse outside the player does not reveal them.
 
 After saving a bookmark, click its confirmation within three seconds to open the frosted-glass naming bar. Type in **Name this bookmark** and press **Add** or Enter to save the name; Escape or an empty name keeps the saved bookmark.
 
@@ -70,7 +70,7 @@ The menu and player window open before your library and playback engine finish l
 
 - Named, searchable bookmarks that stay saved when you close the app.
 - Float on Top during playback, full screen, and adjustable window sizes. **View → Remember Window Position and Size** restores your window when you reopen the app.
-- Media-only view (**2**) fits the window to the video and progress bar. The bar hides five seconds after the pointer leaves the player and reappears when it returns. Press **1** to restore the full interface. Your choice is remembered when you reopen the app. Right-click the player and choose **Close** to close the window or **Quit** to exit Lola Player.
+- Media-only view (**2**) fits the window to the video and progress bar. The bar hides after five seconds without mouse movement over the player and reappears only when the mouse moves over the player window (moving outside the player keeps it hidden). Press **1** to restore the full interface. Your choice is remembered when you reopen the app. Right-click the player and choose **Close** to close the window or **Quit** to exit Lola Player.
 - Drag the player to move its window; click once to play/pause and twice for full screen.
 - Hover or drag along the progress bar to see the time and a thumbnail for local video files. Cached previews appear immediately.
 - A separate, resizable library window for playlists, history, and bookmarks. It opens beside the player when space allows and floats at the right-center in full screen.
@@ -142,7 +142,7 @@ Copyright © 2026 J Kheradmand. Bundled playback libraries retain their own lice
 
 | App | Release |
 | --- | --- |
-| Version | 1.25.0, build 77 |
+| Version | 1.25.1, build 78 |
 
 
 See [release notes](versions.md) for what's changed.<br>
