@@ -6,7 +6,46 @@ export SWIFTPM_MODULECACHE_OVERRIDE="$PWD/.build/module-cache"
 python3 scripts/version.py check
 python3 scripts/sync-formats.py --check
 swift -module-cache-path "$PWD/.build/module-cache" scripts/generate-icon.swift Resources/LolaPlayerIcon.png Resources/AppIcon.icns
-swift build --disable-sandbox --cache-path "$PWD/.build/cache" -c release -debug-info-format none
+
+SPARKLE_DIR="$PWD/.build/sparkle"
+SWIFT_BUILD_ARGS=(--disable-sandbox --cache-path "$PWD/.build/cache" -c release -debug-info-format none)
+USE_SPARKLE=0
+if [[ "${LOLA_DISABLE_SPARKLE:-0}" != "1" && -d "$SPARKLE_DIR/Sparkle.framework" ]]; then
+    USE_SPARKLE=1
+    SWIFT_BUILD_ARGS+=(
+        -Xswiftc -DLOLA_SPARKLE
+        -Xswiftc -F -Xswiftc "$SPARKLE_DIR"
+        -Xlinker -F -Xlinker "$SPARKLE_DIR"
+        -Xlinker -framework -Xlinker Sparkle
+    )
+fi
+
+swift build "${SWIFT_BUILD_ARGS[@]}"
+
+# Resolve code signing identity: explicit env -> local cert (including self-signed) -> ad-hoc (-)
+SIGN_IDENTITY="${CODESIGN_IDENTITY:-}"
+if [[ -z "$SIGN_IDENTITY" ]]; then
+    # Omit -v so valid self-signed Code Signing certificates are discovered.
+    IDENTITIES="$(security find-identity -p codesigning 2>/dev/null || true)"
+    SIGN_IDENTITY="$(printf '%s\n' "$IDENTITIES" | sed -n 's/.*"\(Developer ID Application:[^"]*\)".*/\1/p' | head -n 1)"
+    if [[ -z "$SIGN_IDENTITY" ]]; then
+        SIGN_IDENTITY="$(printf '%s\n' "$IDENTITIES" | sed -n 's/.*"\([^"]*Lola[^"]*\)".*/\1/p' | head -n 1)"
+    fi
+    if [[ -z "$SIGN_IDENTITY" ]]; then
+        SIGN_IDENTITY="-"
+    fi
+fi
+echo "Code signing identity: $SIGN_IDENTITY"
+
+sign_binary() {
+    local target="$1"
+    if [[ "$SIGN_IDENTITY" == "-" ]]; then
+        codesign --force --sign - "$target"
+    else
+        codesign --force --options runtime --timestamp=none --sign "$SIGN_IDENTITY" "$target"
+    fi
+}
+
 STAGE="$(mktemp -d "$PWD/.build/app-stage.XXXXXX")"
 trap 'rm -rf "$STAGE"' EXIT
 APP="$STAGE/Lola Player.app"
@@ -18,8 +57,34 @@ cp Resources/WelcomeNature.png "$APP/Contents/Resources/WelcomeNature.png"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/LolaPlayerIcon.icns"
 cp versions.md "$APP/Contents/Resources/versions.md"
 cp LICENSE "$APP/Contents/Resources/LICENSE"
-codesign --force --deep --sign - "$APP"
-codesign --verify --deep --strict "$APP"
+
+# Re-sign bundled dylibs with the chosen signing identity.
+for dylib in "$APP/Contents/Frameworks"/*.dylib(N); do
+    sign_binary "$dylib"
+done
+
+# Bundle and sign Sparkle.framework strictly inside-out before signing the app bundle.
+if (( USE_SPARKLE )); then
+    SPARKLE_DST="$APP/Contents/Frameworks/Sparkle.framework"
+    ditto "$SPARKLE_DIR/Sparkle.framework" "$SPARKLE_DST"
+    sign_binary "$SPARKLE_DST/Versions/B/XPCServices/Installer.xpc"
+    sign_binary "$SPARKLE_DST/Versions/B/XPCServices/Downloader.xpc"
+    sign_binary "$SPARKLE_DST/Versions/B/Autoupdate"
+    sign_binary "$SPARKLE_DST/Versions/B/Updater.app"
+    sign_binary "$SPARKLE_DST"
+fi
+
+sign_binary "$APP"
+
+if [[ "${LOLA_ALLOW_UNTRUSTED_SELF_SIGNED:-0}" == "1" && "$SIGN_IDENTITY" != "-" ]]; then
+    codesign -dvv "$APP" 2>&1 | grep -Fq "Authority=$SIGN_IDENTITY" || {
+        echo "Signature authority mismatch on $APP" >&2
+        exit 1
+    }
+else
+    codesign --verify --deep --strict "$APP"
+fi
+
 FINAL="$PWD/dist/Lola Player.app"
 mkdir -p "$PWD/dist"
 if [[ -d "$FINAL" ]]; then

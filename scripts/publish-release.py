@@ -38,6 +38,20 @@ def publish(root, tag, repo, run=subprocess.run):
         digest = hashlib.file_digest(handle, 'sha256').hexdigest()
     if checksum.read_text().strip() != f'{digest}  {dmg.name}':
         raise ValueError('DMG filename or checksum does not match SHA256SUMS.txt')
+    zip_archive = directory/f'LolaPlayer-{result["version"]}-macOS-arm64.zip'
+    if zip_archive.exists():
+        assets.append(zip_archive)
+        zip_checksum = directory/f'{zip_archive.name}.sha256'
+        if zip_checksum.exists():
+            with zip_archive.open('rb') as handle:
+                zip_digest = hashlib.file_digest(handle, 'sha256').hexdigest()
+            if zip_checksum.read_text().strip() != f'{zip_digest}  {zip_archive.name}':
+                raise ValueError('ZIP filename or checksum does not match .sha256')
+            assets.append(zip_checksum)
+    appcast = directory/'appcast.xml'
+    if appcast.exists():
+        assets.append(appcast)
+        assets.extend(sorted(directory.glob('*.delta')))
     # By-tag REST lookup returns published releases, so discover drafts by list.
     releases = f'repos/{repo}/releases'
     pages = api(run, releases+'?per_page=100', paginate=True)
@@ -80,7 +94,7 @@ def publish(root, tag, repo, run=subprocess.run):
         'draft': False, 'name': f'Lola Player {result["version"]}', 'body': result['notes']})
     if published['draft'] or published['tag_name'] != tag:
         raise ValueError('GitHub did not confirm publication of the expected release')
-    print(f'Published {tag} with verified DMG and checksum')
+    print(f'Published {tag} with {len(assets)} verified release assets')
 
 
 def main():

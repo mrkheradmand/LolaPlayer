@@ -3,7 +3,11 @@ set -euo pipefail
 cd "${0:A:h:h}"
 APP="$PWD/dist/Lola Player.app"
 python3 scripts/version.py check
-codesign --verify --deep --strict "$APP"
+if [[ "${LOLA_ALLOW_UNTRUSTED_SELF_SIGNED:-0}" == "1" ]]; then
+    codesign -dvv "$APP" 2>&1 | grep -q "Authority=" || { echo "Expected non-ad-hoc Authority on $APP" >&2; exit 1; }
+else
+    codesign --verify --deep --strict "$APP"
+fi
 VERSION=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist")
 FILENAME="LolaPlayer-$VERSION-macOS-arm64.dmg"
 RELEASES="$PWD/dist/releases"
@@ -26,7 +30,11 @@ hdiutil verify "$STAGE/$FILENAME"
 mkdir "$STAGE/verify"
 hdiutil attach -readonly -nobrowse -mountpoint "$STAGE/verify" "$STAGE/$FILENAME"
 MOUNTED=1
-codesign --verify --deep --strict "$STAGE/verify/Lola Player.app"
+if [[ "${LOLA_ALLOW_UNTRUSTED_SELF_SIGNED:-0}" == "1" ]]; then
+    codesign -dvv "$STAGE/verify/Lola Player.app" 2>&1 | grep -q "Authority=" || { echo "Expected non-ad-hoc Authority on mounted app" >&2; exit 1; }
+else
+    codesign --verify --deep --strict "$STAGE/verify/Lola Player.app"
+fi
 hdiutil detach "$STAGE/verify"
 MOUNTED=0
 (

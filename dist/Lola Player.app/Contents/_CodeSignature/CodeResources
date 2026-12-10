@@ -26,11 +26,20 @@
 		</data>
 		<key>Resources/versions.md</key>
 		<data>
-		8+sKW8gfcU0eYArl9VYp3/BwDbY=
+		vJ/ihRkJfqYoF3/v8bVEdOfwAbU=
 		</data>
 	</dict>
 	<key>files2</key>
 	<dict>
+		<key>Frameworks/Sparkle.framework</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			yaUr3YWCnKTQUgqbCc06RbChtdg=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"c9a52bdd85829ca4d0520a9b09cd3a45b0a1b5d8" or cdhash H"cec5ed578381b300149d46a0847ef0b4228e20a4"</string>
+		</dict>
 		<key>Frameworks/libSvtAv1Enc.4.dylib</key>
 		<dict>
 			<key>cdhash</key>
@@ -466,7 +475,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			V95sxOLL9NVnUdxebbPLG/cELrwzM7xala9xlm5tGRA=
+			Im96nDnL4alyyBXACF1sYZvFeoyEa1sQSnP9CPS3CAw=
 			</data>
 		</dict>
 	</dict>

@@ -1,5 +1,19 @@
 # Lola Player versions
 
+## 1.27.0 (build 80) — 2026-12-10
+
+### Added
+
+- Added Sparkle 2 binary delta (.delta) in-app update support with a custom dark-themed SwiftUI SPUUserDriver update window, persistent code-signing support, inside-out Sparkle.framework signing, .zip packaging, automated GitHub Actions generate_appcast release workflow, and step-by-step guide.
+
+### Modified
+
+- Updated About and in-app update banner to integrate with Sparkle 2 when SUPublicEDKey is configured, with automatic fallback to the GitHub Releases checker in unconfigured dev builds.
+
+### Removed
+
+- None
+
 ## 1.26.0 (build 79) — 2026-12-10
 
 ### Added

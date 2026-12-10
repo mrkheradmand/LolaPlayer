@@ -196,6 +196,7 @@ enum LibraryTab: String, CaseIterable { case playlist = "Playlist", history = "H
     var updateCheckStatus = ""
     @ObservationIgnored var automaticUpdateTask: Task<Void, Never>?
     @ObservationIgnored var updateCheckTask: Task<Void, Never>?
+    @ObservationIgnored let sparkleUpdater = SparkleUpdaterController()
     weak var window: NSWindow?
     @ObservationIgnored let timelinePreview = TimelinePreview()
     @ObservationIgnored let playbackClickFeedback = PlaybackClickFeedback()

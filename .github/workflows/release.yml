@@ -32,15 +32,110 @@ jobs:
         run: python3 scripts/release-metadata.py "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY"
       - name: Run checks
         run: zsh scripts/ci-checks.sh
+      - name: Import persistent code signing certificate
+        if: ${{ secrets.SIGNING_CERTIFICATE_P12 != '' }}
+        env:
+          SIGNING_CERTIFICATE_P12: ${{ secrets.SIGNING_CERTIFICATE_P12 }}
+          SIGNING_CERTIFICATE_PASSWORD: ${{ secrets.SIGNING_CERTIFICATE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          KEYCHAIN="$RUNNER_TEMP/lola-signing.keychain-db"
+          KEYCHAIN_PASS="$(uuidgen)"
+          P12_PATH="$RUNNER_TEMP/signing.p12"
+          printf '%s' "$SIGNING_CERTIFICATE_P12" | base64 --decode > "$P12_PATH"
+          security create-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN"
+          security import "$P12_PATH" -P "$SIGNING_CERTIFICATE_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASS" "$KEYCHAIN"
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          IDENTITY="$(security find-identity -p codesigning "$KEYCHAIN" | sed -n 's/.*"\([^"]*\)".*/\1/p' | head -n 1)"
+          if [[ -z "$IDENTITY" ]]; then
+            echo "No code signing identity found in imported certificate" >&2
+            exit 1
+          fi
+          echo "CODESIGN_IDENTITY=$IDENTITY" >> "$GITHUB_ENV"
+          echo "LOLA_SIGNING_KEYCHAIN=$KEYCHAIN" >> "$GITHUB_ENV"
+          if sudo -n true 2>/dev/null; then
+            CER_PATH="$RUNNER_TEMP/signing.cer"
+            openssl pkcs12 -in "$P12_PATH" -passin env:SIGNING_CERTIFICATE_PASSWORD -clcerts -nokeys -out "$CER_PATH" 2>/dev/null \
+              || openssl pkcs12 -legacy -in "$P12_PATH" -passin env:SIGNING_CERTIFICATE_PASSWORD -clcerts -nokeys -out "$CER_PATH"
+            sudo -n security add-trusted-cert -d -r trustRoot -p codeSign -k /Library/Keychains/System.keychain "$CER_PATH" || echo "LOLA_ALLOW_UNTRUSTED_SELF_SIGNED=1" >> "$GITHUB_ENV"
+            rm -f "$CER_PATH"
+          else
+            echo "LOLA_ALLOW_UNTRUSTED_SELF_SIGNED=1" >> "$GITHUB_ENV"
+          fi
+          rm -f "$P12_PATH"
       - name: Download and import pinned playback runtime
         run: python3 scripts/fetch-runtime.py
-      - name: Build and verify app and DMG
+      - name: Download and verify pinned Sparkle 2
+        run: python3 scripts/fetch-sparkle.py
+      - name: Build and verify app, DMG, and Sparkle ZIP
         env:
           LUMEN_MPV_LIBRARY: ${{ github.workspace }}/Runtime/Frameworks/libmpv.2.dylib
         run: |
           zsh scripts/build-app.sh
           zsh scripts/build-dmg.sh
+          zsh scripts/build-zip.sh
+      - name: Generate Sparkle binary deltas and appcast
+        if: ${{ secrets.SPARKLE_PRIVATE_KEY != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Resources/Info.plist)"
+          BUILD="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' Resources/Info.plist)"
+          ZIP_BASE="LolaPlayer-${VERSION}-macOS-arm64"
+          STAGE="$RUNNER_TEMP/sparkle-stage"
+          rm -rf "$STAGE"
+          mkdir -p "$STAGE"
+          cp "dist/releases/${ZIP_BASE}.zip" "$STAGE/"
+          cp ".build/release/release-notes.md" "$STAGE/${ZIP_BASE}.md"
+
+          # Verify monotonic CFBundleVersion against previous appcast if present, and fetch up to 5 prior ZIPs for deltas.
+          PREV_TAGS="$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --exclude-pre-releases --limit 10 --json tagName --jq '.[].tagName' || true)"
+          COUNT=0
+          CHECKED_APPCAST=0
+          for TAG in $PREV_TAGS; do
+            [[ "$TAG" == "$GITHUB_REF_NAME" ]] && continue
+            if (( CHECKED_APPCAST == 0 )); then
+              if gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern 'appcast.xml' -D "$RUNNER_TEMP" 2>/dev/null; then
+                PREV_BUILD="$(python3 -c 'import xml.etree.ElementTree as ET, sys; root=ET.parse(sys.argv[1]).getroot(); ns={"s":"http://www.andymatuschak.org/xml-namespaces/sparkle"}; vs=[int(e.text) for e in root.findall(".//s:version", ns) if e.text and e.text.isdigit()]; print(max(vs) if vs else 0)' "$RUNNER_TEMP/appcast.xml")"
+                rm -f "$RUNNER_TEMP/appcast.xml"
+                if (( BUILD <= PREV_BUILD )); then
+                  echo "CFBundleVersion ($BUILD) must be strictly greater than previous appcast sparkle:version ($PREV_BUILD)" >&2
+                  exit 1
+                fi
+                CHECKED_APPCAST=1
+              fi
+            fi
+            if (( COUNT < 5 )); then
+              if gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*-macOS-arm64.zip' -D "$STAGE" 2>/dev/null; then
+                COUNT=$((COUNT + 1))
+              fi
+            fi
+          done
+
+          printf '%s' "$SPARKLE_PRIVATE_KEY" | .build/sparkle/bin/generate_appcast \
+            --ed-key-file - \
+            --maximum-versions 1 \
+            --maximum-deltas 5 \
+            --embed-release-notes \
+            --download-url-prefix "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/" \
+            --link "https://github.com/${GITHUB_REPOSITORY}/releases/tag/${GITHUB_REF_NAME}" \
+            -o "$STAGE/appcast.xml" \
+            "$STAGE"
+
+          cp "$STAGE/appcast.xml" "dist/releases/appcast.xml"
+          for DELTA in "$STAGE"/*.delta; do
+            [[ -e "$DELTA" ]] && cp "$DELTA" "dist/releases/"
+          done
+          ls -lh dist/releases/
       - name: Upload verified assets and publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/publish-release.py "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY"
+      - name: Clean up temporary keychain
+        if: always() && env.LOLA_SIGNING_KEYCHAIN != ''
+        run: security delete-keychain "$LOLA_SIGNING_KEYCHAIN" || true

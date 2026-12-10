@@ -6,6 +6,11 @@ extension PlayerModel {
     func startAutomaticUpdateChecks() {
         automaticUpdateTask?.cancel()
         automaticUpdateTask = nil
+        sparkleUpdater.configure(model: self)
+        if sparkleUpdater.isActive {
+            sparkleUpdater.syncAutomaticChecks(automaticUpdateChecks)
+            return
+        }
         guard automaticUpdateChecks, !CommandLine.arguments.contains("--smoke-test") else { return }
         let previousCheck = updateCheckTask
         automaticUpdateTask = Task { [weak self] in
@@ -19,6 +24,11 @@ extension PlayerModel {
     }
 
     func checkForUpdates(manual: Bool = true) {
+        sparkleUpdater.configure(model: self)
+        if sparkleUpdater.isActive {
+            sparkleUpdater.checkForUpdates(manual: manual)
+            return
+        }
         guard updateCheckTask == nil else { return }
         guard let currentVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String else {
             updateAvailability = .failed
@@ -64,6 +74,10 @@ extension PlayerModel {
     }
 
     func openUpdateRelease() {
+        if sparkleUpdater.isActive {
+            sparkleUpdater.checkForUpdates(manual: true)
+            return
+        }
         guard let update = availableUpdate else { return }
         NSWorkspace.shared.open(update.releaseURL)
     }

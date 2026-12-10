@@ -240,6 +240,47 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             runtime.verify(self.dmg, digest)
 
+    def test_publish_includes_sparkle_zip_appcast_and_deltas_when_present(self):
+        zip_path = self.assets/'LolaPlayer-1.2.3-macOS-arm64.zip'
+        zip_path.write_bytes(b'zip bytes')
+        zip_sha = self.assets/f'{zip_path.name}.sha256'
+        zip_sha.write_text(f'{hashlib.sha256(zip_path.read_bytes()).hexdigest()}  {zip_path.name}\n')
+        appcast = self.assets/'appcast.xml'
+        appcast.write_text('<rss><channel></channel></rss>\n')
+        delta = self.assets/'LolaPlayer8-7.delta'
+        delta.write_bytes(b'delta patch')
+        expected_paths = [self.dmg, self.checksum, zip_path, zip_sha, appcast, delta]
+        uploaded_names = []
+
+        def run(args, **kwargs):
+            self.calls.append(args)
+            if args[1] == 'api':
+                endpoint = args[2]
+                method = args[args.index('--method')+1]
+                assets = [{'name': p.name, 'state': 'uploaded', 'size': p.stat().st_size,
+                           'digest': 'sha256:'+hashlib.sha256(p.read_bytes()).hexdigest()} for p in expected_paths]
+                release = {'id': 42, 'tag_name': 'v1.2.3', 'draft': True, 'assets': assets}
+                if '?per_page=' in endpoint:
+                    data = [[{'id': 1, 'tag_name': 'v1.2.2', 'draft': False}]]
+                elif '/git/ref/tags/' in endpoint:
+                    data = {'ref': 'refs/tags/v1.2.3'}
+                elif method == 'POST':
+                    data = release
+                elif endpoint.endswith('/releases/42'):
+                    if method == 'PATCH':
+                        release['draft'] = False
+                    data = release
+                else:
+                    self.fail(f'Unexpected endpoint: {endpoint}')
+                return subprocess.CompletedProcess(args, 0, json.dumps(data), '')
+            if args[2] == 'upload':
+                uploaded_names.extend(Path(arg).name for arg in args[4:] if not arg.startswith('--') and arg != 'owner/repo')
+            return subprocess.CompletedProcess(args, 0, '', '')
+
+        publisher.publish(self.root, 'v1.2.3', 'owner/repo', run=run)
+        for path in expected_paths:
+            self.assertIn(path.name, uploaded_names)
+
 
 if __name__ == '__main__':
     unittest.main()

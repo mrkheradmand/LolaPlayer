@@ -218,7 +218,7 @@ struct PlayerView: View {
             Image(systemName: "arrow.down.circle.fill").foregroundStyle(.blue)
             Text("Lola Player \(model.availableUpdate?.version ?? "") is available.")
                 .font(.callout).frame(maxWidth: .infinity, alignment: .leading)
-            Button("View Release") { model.openUpdateRelease() }
+            Button(model.sparkleUpdater.isActive ? "Install Update" : "View Release") { model.openUpdateRelease() }
             Button { model.dismissUpdate() } label: { Image(systemName: "xmark") }
                 .buttonStyle(.plain).help("Dismiss this update").accessibilityLabel("Dismiss update notification")
         }.padding(12).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 10))
