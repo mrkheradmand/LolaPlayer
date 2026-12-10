@@ -259,9 +259,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         if aboutController == nil { aboutController = AboutWindowController(model: model) }
         aboutController?.showWindow(nil)
         aboutController?.window?.makeKeyAndOrderFront(nil)
-        if model.automaticUpdateChecks && !CommandLine.arguments.contains("--smoke-test") {
-            model.checkForUpdates(manual: false)
-        }
     }
 
     func buildMenus() {

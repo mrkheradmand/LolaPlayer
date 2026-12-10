@@ -77,7 +77,14 @@ final class SparkleUpdaterController: NSObject, SPUUpdaterDelegate, SPUUserDrive
         guard let updater, isActive else { return }
         userInitiated = manual
         if manual {
-            updater.checkForUpdates()
+            if updater.sessionInProgress {
+                model?.updateAvailability = .checking
+                model?.updateCheckStatus = "Checking for updates…"
+                state.stage = .checking
+                ensureWindow().present()
+            } else {
+                updater.checkForUpdates()
+            }
         } else {
             updater.checkForUpdatesInBackground()
         }

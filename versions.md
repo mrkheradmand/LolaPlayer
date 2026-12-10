@@ -1,5 +1,19 @@
 # Lola Player versions
 
+## 1.28.1 (build 83) — 2026-12-10
+
+### Added
+
+- None.
+
+### Modified
+
+- Fixed About window Check for Updates button not opening the update window on the first click when a background update check is in progress.
+
+### Removed
+
+- None.
+
 ## 1.28.0 (build 82) — 2026-12-10
 
 ### Added
