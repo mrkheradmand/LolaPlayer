@@ -107,6 +107,11 @@ struct SettingsView: View {
                 Divider()
                 preference("Show last-played media name", detail: "Display the filename on the welcome screen’s Resume button.", value: $model.showLastPlayedMediaName)
             }
+            card("Updates") {
+                preference("Automatically check for updates", detail: "Check for new releases at launch and once a day.", value: $model.automaticUpdateChecks)
+                Divider()
+                preference("Automatically download updates", detail: "Download verified updates in the background so they are ready to install.", value: $model.automaticUpdateDownloads)
+            }
             HStack(spacing: 8) {
                 Image(systemName: "keyboard").foregroundStyle(.secondary)
                 Text("Press 2 for media only, or 1 for the full interface.")

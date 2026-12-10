@@ -26,7 +26,7 @@ This is an independent implementation of the core free-player workflow. It is **
 
 | App information | Value |
 | --- | --- |
-| Version | 1.27.0, build 80 |
+| Version | 1.27.1, build 81 |
 | Bundle identifier | `local.lolaplayer.app` |
 | Current packaged architecture | Apple Silicon / arm64 |
 | macOS requirement | macOS 27 or later |
@@ -301,7 +301,7 @@ References: [MPRemoteCommandCenter](https://developer.apple.com/documentation/me
 
 ## Updates
 
-Automatic release checks are enabled by default and saved under the `automaticUpdateChecks` preference. They run at launch and every 24 hours while the app is running. Uncheck **Automatically check for updates** in **About Lola Player** to cancel a pending check and stop automatic requests. Checking manually from **About Lola Player → Check for Updates…** remains available when automatic checks are off. Opening About starts a fresh check only when automatic checking is enabled.
+Automatic release checks are enabled by default and saved under the `automaticUpdateChecks` preference, and background update downloads are controlled by `automaticUpdateDownloads` (both configurable under **Settings → General → Updates**, with automatic checks also mirrored in **About Lola Player**). They run at launch and every 24 hours while the app is running. Uncheck **Automatically check for updates** to cancel a pending check and stop automatic requests. Checking manually from **About Lola Player → Check for Updates** remains available when automatic checks are off. Opening About starts a fresh check only when automatic checking is enabled.
 
 The checker uses GitHub’s [latest published release API](https://docs.github.com/en/rest/releases/releases#get-the-latest-release) at `https://api.github.com/repos/mrkheradmand/LolaPlayer/releases/latest`. It compares numeric `MAJOR.MINOR.PATCH` versions (optionally prefixed with `v`) against the running app’s bundle metadata, ignoring drafts, prereleases, and versions equal to or older than the installed app. It does not compare build numbers. Unsupported tags, invalid responses, connection failures, and rate limits appear as a check status in About without interrupting playback. Requests time out after 20 seconds; automatic failures retry on the next scheduled check or launch.
 

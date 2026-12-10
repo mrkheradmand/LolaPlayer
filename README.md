@@ -131,7 +131,7 @@ In **Settings → Bookmarks → Library data**, check the current data file size
 
 Lola checks for new releases when it opens and once a day while running. When configured with Sparkle delta updates, clicking **Install Update** downloads and applies only the small changed binary patch in-app and relaunches automatically (with the full `.dmg` still available on GitHub Releases for first-time installs).
 
-To turn automatic checks off, uncheck **Automatically check for updates** in **Lola Player → About Lola Player**. Use **Check for Updates** in About to check manually at any time. Press **⌘A** outside text fields to open About (in text fields it still selects all). **About Lola Player** uses the same dark theme as Settings, with the app icon, update controls, and repository, release, and license links. It also shows **Latest Version** or **New version available!** with the version information. About closes when you return to the player or switch apps; open it again from the app menu.
+To change automatic update behavior, use **Settings → General → Updates** (**Automatically check for updates** and **Automatically download updates**) or **Automatically check for updates** in **Lola Player → About Lola Player**. Use **Check for Updates** in About to check manually at any time. Press **⌘A** outside text fields to open About (in text fields it still selects all). **About Lola Player** uses the same dark theme as Settings, with the app icon, update controls, and repository, release, and license links. It also shows **Latest Version** or **New version available!** with the version information. About closes when you return to the player or switch apps; open it again from the app menu.
 
 ## License
 
@@ -142,7 +142,7 @@ Copyright © 2026 J Kheradmand. Bundled playback libraries retain their own lice
 
 | App | Release |
 | --- | --- |
-| Version | 1.27.0, build 80 |
+| Version | 1.27.1, build 81 |
 
 
 See [release notes](versions.md) for what's changed.<br>

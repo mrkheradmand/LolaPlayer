@@ -9,6 +9,7 @@ extension PlayerModel {
         sparkleUpdater.configure(model: self)
         if sparkleUpdater.isActive {
             sparkleUpdater.syncAutomaticChecks(automaticUpdateChecks)
+            sparkleUpdater.syncAutomaticDownloads(automaticUpdateDownloads)
             return
         }
         guard automaticUpdateChecks, !CommandLine.arguments.contains("--smoke-test") else { return }

@@ -1,5 +1,19 @@
 # Lola Player versions
 
+## 1.27.1 (build 81) — 2026-12-10
+
+### Added
+
+- Added an Updates section in Settings -> General with switches to enable automatic update checks and automatic background update downloads.
+
+### Modified
+
+- Resolved Swift 6 actor-isolation and macOS 14 deprecation warnings in SmokeTest.swift.
+
+### Removed
+
+- None
+
 ## 1.27.0 (build 80) — 2026-12-10
 
 ### Added

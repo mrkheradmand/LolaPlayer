@@ -49,6 +49,7 @@ final class SparkleUpdaterController: NSObject, SPUUpdaterDelegate, SPUUserDrive
 
         let instance = SPUUpdater(hostBundle: .main, applicationBundle: .main, userDriver: self, delegate: self)
         instance.automaticallyChecksForUpdates = model.automaticUpdateChecks
+        instance.automaticallyDownloadsUpdates = model.automaticUpdateDownloads
         do {
             try instance.start()
             updater = instance
@@ -61,6 +62,10 @@ final class SparkleUpdaterController: NSObject, SPUUpdaterDelegate, SPUUserDrive
 
     func syncAutomaticChecks(_ enabled: Bool) {
         updater?.automaticallyChecksForUpdates = enabled
+    }
+
+    func syncAutomaticDownloads(_ enabled: Bool) {
+        updater?.automaticallyDownloadsUpdates = enabled
     }
 
     func checkForUpdates(manual: Bool) {
@@ -236,6 +241,7 @@ final class SparkleUpdaterController {
     let isActive = false
     func configure(model: PlayerModel) {}
     func syncAutomaticChecks(_ enabled: Bool) {}
+    func syncAutomaticDownloads(_ enabled: Bool) {}
     func checkForUpdates(manual: Bool) {}
 }
 

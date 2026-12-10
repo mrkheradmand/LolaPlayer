@@ -182,7 +182,7 @@ private final class DragProbeView: PlayerMouseView {
                 func verifyRefresh(_ name: String, change: () -> Void, valid: () -> Bool) throws {
                     let notification = RefreshNotification()
                     withObservationTracking {
-                        _ = view.displayedRecords
+                        MainActor.assumeIsolated { _ = view.displayedRecords }
                     } onChange: {
                         notification.received = true
                     }
@@ -371,7 +371,7 @@ private final class DragProbeView: PlayerMouseView {
                 guard valid else { throw Failure(message: message) }
                 checks.append(message)
             }
-            func scrollView(in view: NSView?) -> NSScrollView? {
+            @MainActor func scrollView(in view: NSView?) -> NSScrollView? {
                 guard let view else { return nil }
                 if let scroll = view as? NSScrollView { return scroll }
                 return view.subviews.compactMap { scrollView(in: $0) }.first
@@ -599,7 +599,7 @@ private final class DragProbeView: PlayerMouseView {
                 guard valid else { throw Failure(message: message) }
                 checks.append(message)
             }
-            func field(in view: NSView?) -> NSTextField? {
+            @MainActor func field(in view: NSView?) -> NSTextField? {
                 guard let view else { return nil }
                 if let field = view as? NSTextField, field.isEditable { return field }
                 return view.subviews.compactMap { field(in: $0) }.first
@@ -724,7 +724,7 @@ private final class DragProbeView: PlayerMouseView {
                 let modeSuite = "local.lolaplayer.mode-test.\(UUID().uuidString)"
                 let modeDefaults = UserDefaults(suiteName: modeSuite)!
                 defer { modeDefaults.removePersistentDomain(forName: modeSuite) }
-                func freshModeWindow() -> NSWindow {
+                @MainActor func freshModeWindow() -> NSWindow {
                     let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 800, height: 500),
                         styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
                     window.isReleasedWhenClosed = false
@@ -940,7 +940,7 @@ private final class DragProbeView: PlayerMouseView {
                     let resetKey = playbackKey("\\", modifiers: .command)
                     let namedKey = playbackKey("b", modifiers: .option)
                     if let finder = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first {
-                        finder.activate(options: [.activateIgnoringOtherApps])
+                        finder.activate()
                         try await waitFor { NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder" }
                         model.changeSpeed(1.5)
                         let beforeBackground = model.current?.bookmarks.count
