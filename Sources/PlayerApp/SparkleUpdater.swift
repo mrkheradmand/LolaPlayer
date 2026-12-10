@@ -241,6 +241,10 @@ final class SparkleUpdaterController: NSObject, SPUUpdaterDelegate, SPUUserDrive
 
     func dismissUpdateInstallation() {
         choiceCoordinator.clear()
+        if model?.updateAvailability == .checking {
+            model?.updateAvailability = .notChecked
+            model?.updateCheckStatus = "Update check cancelled."
+        }
         switch state.stage {
         case .upToDate, .error:
             break

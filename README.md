@@ -142,7 +142,7 @@ Copyright © 2026 J Kheradmand. Bundled playback libraries retain their own lice
 
 | App | Release |
 | --- | --- |
-| Version | 1.28.1, build 83 |
+| Version | 1.28.2, build 84 |
 
 
 See [release notes](versions.md) for what's changed.<br>

@@ -1,5 +1,19 @@
 # Lola Player versions
 
+## 1.28.2 (build 84) — 2026-12-10
+
+### Added
+
+- None.
+
+### Modified
+
+- Fixed About window staying stuck in 'Checking for updates…' with a disabled button after cancelling an update check.
+
+### Removed
+
+- None.
+
 ## 1.28.1 (build 83) — 2026-12-10
 
 ### Added
