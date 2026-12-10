@@ -96,6 +96,7 @@ jobs:
           STAGE="$RUNNER_TEMP/sparkle-stage"
           rm -rf "$STAGE"
           mkdir -p "$STAGE"
+          python3 scripts/release-metadata.py "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY"
           cp "dist/releases/${ZIP_BASE}.zip" "$STAGE/"
           cp ".build/release/release-notes.md" "$STAGE/${ZIP_BASE}.md"
 
