@@ -4,7 +4,7 @@
 
 ### Added
 
-- Added Sparkle 2 binary delta (.delta) in-app update support with a custom dark-themed SwiftUI SPUUserDriver update window, persistent code-signing support, inside-out Sparkle.framework signing, .zip packaging, automated GitHub Actions generate_appcast release workflow, and step-by-step guide in developerDocs/SPARKLE_howto.md.
+- Added Sparkle 2 binary delta (.delta) in-app update support with a custom dark-themed SwiftUI SPUUserDriver update window, persistent code-signing support, inside-out Sparkle.framework signing, .zip packaging, automated GitHub Actions generate_appcast release workflow, and step-by-step guide.
 
 ### Modified
 

@@ -39,10 +39,10 @@ echo "Code signing identity: $SIGN_IDENTITY"
 
 sign_binary() {
     local target="$1"
-    if [[ "$SIGN_IDENTITY" == "-" ]]; then
-        codesign --force --sign - "$target"
+    if [[ "$SIGN_IDENTITY" == "Developer ID Application:"* ]]; then
+        codesign --force --options runtime --timestamp --sign "$SIGN_IDENTITY" "$target"
     else
-        codesign --force --options runtime --timestamp=none --sign "$SIGN_IDENTITY" "$target"
+        codesign --force --sign "$SIGN_IDENTITY" "$target"
     fi
 }
 

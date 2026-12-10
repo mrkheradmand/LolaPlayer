@@ -26,7 +26,7 @@
 		</data>
 		<key>Resources/versions.md</key>
 		<data>
-		vJ/ihRkJfqYoF3/v8bVEdOfwAbU=
+		s/gkoZyp7S6F95XatBva8d5IYU8=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -35,406 +35,406 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			yaUr3YWCnKTQUgqbCc06RbChtdg=
+			G9pUk9ZTMbEns+jgU1At3yPQvcw=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"c9a52bdd85829ca4d0520a9b09cd3a45b0a1b5d8" or cdhash H"cec5ed578381b300149d46a0847ef0b4228e20a4"</string>
+			<string>identifier "org.sparkle-project.Sparkle" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libSvtAv1Enc.4.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			qkyWgBpWBt0SCu4PJGfny+VHemk=
+			EQ2d7458lRI0CdBuPffAwYBQPfc=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"aa4c96801a5606dd120aee0f2467e7cbe5477a69"</string>
+			<string>identifier "libSvtAv1Enc.4" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libarchive.13.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			fQX4qKvGWe+XTtvB9jSNovtJcVU=
+			BNeKGIjHVmJoKur7m7Kk4HIhmsM=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"7d05f8a8abc659ef974edbc1f6348da2fb497155"</string>
+			<string>identifier "libarchive.13" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libass.9.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			CnezsPEyVAtnQPRWx65aaaT3eGA=
+			2FsfdsXBPU3MA5PdzHIk86103aU=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"0a77b3b0f132540b6740f456c7ae5a69a4f77860"</string>
+			<string>identifier "libass.9" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libavcodec.63.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			NnSlLs9mtCSxQYiRoMEN8AbLWj0=
+			1fJguj4/mClCYyQIGmw7Lg41XjI=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"3674a52ecf66b424b1418891a0c10df006cb5a3d"</string>
+			<string>identifier "libavcodec.63" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libavdevice.63.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			3x78B06kDz/gZ5R5uAsplEJcE64=
+			clT1l5xsfroG1vtdsyzHEicd+7o=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"df1efc074ea40f3fe0679479b80b2994425c13ae"</string>
+			<string>identifier "libavdevice.63" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libavfilter.12.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			ilRHAInpWfh1xWXYoPmjFP2qam0=
+			c+Y5tGZDp91rvlZ9ZBAwsng2rG0=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"8a54470089e959f875c565d8a0f9a314fdaa6a6d"</string>
+			<string>identifier "libavfilter.12" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libavformat.63.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			UpY0M6pjMY4nsrPg6f6ZflF15gQ=
+			gAk82oDWUZM7P8CvsdmUidZVGOI=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"52963433aa63318e27b2b3e0e9fe997e5175e604"</string>
+			<string>identifier "libavformat.63" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libavutil.61.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			6SOXhwfguvbv5nm6suaxTyl9Sac=
+			OOdxMyYS4HwJqC8KIRT8zszg2dY=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"e923978707e0baf6efe679bab2e6b14f297d49a7"</string>
+			<string>identifier "libavutil.61" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libbluray.3.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			lZZF1qXw1jY5itCCfeGFz96bXLo=
+			E+J/8WqmiI1U+yuwsXI7gsedtjg=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"959645d6a5f0d636398ad0827de185cfde9b5cba"</string>
+			<string>identifier "libbluray.3" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libbrotlicommon.1.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			UNgoML6Y6793xDtFMoZA/mLq5Qk=
+			8MDLJgJrtAt6WeYzG17VrZeAHuM=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"50d82830be98ebbf77c43b45328640fe62eae509"</string>
+			<string>identifier "libbrotlicommon.1" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libbrotlidec.1.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			Ea9maSjfq6SeFvgUIdlszqzK2eU=
+			rZ8Ez1zTLFWBVzCMoRaGXoMrH0o=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"11af666928dfaba49e16f81421d96cceaccad9e5"</string>
+			<string>identifier "libbrotlidec.1" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libbrotlienc.1.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			xENuvRTQr5Ma24s89m8hLq2bXng=
+			beQmdpeHMSSZN5/UTzlThNqUr6g=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"c4436ebd14d0af931adb8b3cf66f212ead9b5e78"</string>
+			<string>identifier "libbrotlienc.1" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libbs2b.0.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			LfJD2AD+K7O628KmnDtjPmp/HRo=
+			U+CKgmwd8b6Ad4eXN0QjgQwd4Mk=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"2df243d800fe2bb3badbc2a69c3b633e6a7f1d1a"</string>
+			<string>identifier "libbs2b.0" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libdav1d.7.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			rNkp9+jNbwGEJETwJ5b60ohE5T8=
+			kgJ4RqRIJPGOYmSRFz2Ej/+fUOY=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"acd929f7e8cd6f01842444f02796fad28844e53f"</string>
+			<string>identifier "libdav1d.7" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libfontconfig.1.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			kqoupwY0f59CPCplQaj2fC4wO8c=
+			nPYpegdef3oYVkO96IUUAlH325o=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"92aa2ea706347f9f423c2a6541a8f67c2e303bc7"</string>
+			<string>identifier "libfontconfig.1" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libfreetype.6.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			oWVlE5+vyIxxPG36ApGdcwt0gsg=
+			Z/Z66mKiKKeYoeg4Tta6jrkC7OQ=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"a16565139fafc88c713c6dfa02919d730b7482c8"</string>
+			<string>identifier "libfreetype.6" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libfribidi.0.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			PLTIXjsuAcYaAT+RnWYLYqxk+Qc=
+			JNKcYk15yTYbGEWKyao715dcpLg=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"3cb4c85e3b2e01c61a013f919d660b62ac64f907"</string>
+			<string>identifier "libfribidi.0" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libharfbuzz.0.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			Ennut5vCDdEZfNYF2G//IYu5WmQ=
+			hF3tqcf2HZBZ26BgTr7UFa1OPxw=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"1279eeb79bc20dd1197cd605d86fff218bb95a64"</string>
+			<string>identifier "libharfbuzz.0" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libjpeg.62.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			/SPP28djJu5mGNzsdOn6OVf6IA0=
+			V51Yw34UX4tyoaA+lJ96rwYlwh4=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"fd23cfdbc76326ee6618dcec74e9fa3957fa200d"</string>
+			<string>identifier "libjpeg.62" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libjxl.0.11.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			WsMEMZL7IFw2fhboYkHF0B/qCU4=
+			6OxudQ6rr58Qad+oIWBrmrt+HB4=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"5ac3043192fb205c367e16e86241c5d01fea094e"</string>
+			<string>identifier "libjxl.0" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libjxl_cms.0.11.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			CbL3bbmvxvb74yXMNzBgrGxxeSg=
+			4hUxbLRPvtzUn9TZrtE4k1F83eU=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"09b2f76db9afc6f6fbe325cc373060ac6c717928"</string>
+			<string>identifier "libjxl_cms.0" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libjxl_threads.0.11.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			rfMyAh+2dYiuXF9uffDPm94hJPE=
+			eRbAwBnuo6yzHMTpo3f+17I5gZc=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"adf332021fb67588ae5c5f6e7df0cf9bde2124f1"</string>
+			<string>identifier "libjxl_threads.0" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/liblcms2.2.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			ygLbAlDyrkv1O7LX+JREBPLiHbw=
+			CbJVGRcRwKT+2G9zSN+8OiblszQ=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"ca02db0250f2ae4bf53bb2d7f8944404f2e21dbc"</string>
+			<string>identifier liblcms2 and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libluajit-5.1.2.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			QLHoTdm660kET8e6ylpC9JG4rpw=
+			uLeBLNYLlb8GFaT5IsHS8ke3uOg=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"40b1e84dd9baeb49044fc7baca5a42f491b8ae9c"</string>
+			<string>identifier "libluajit-5" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/liblz4.1.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			ABsd2MU+k4ntZa3bOL2Fiiu32Zo=
+			pZLI7onLNQwl/VSjcAuN1iW81d4=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"001b1dd8c53e9389ed65addb38bd858a2bb7d99a"</string>
+			<string>identifier liblz4 and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libmpv.2.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			Fo6el9gzz4/ihotP4KGNHxraTUE=
+			o1jgdaAConazsaQaXnPaYmkK21U=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"168e9e97d833cf8fe2868b4fe0a18d1f1ada4d41"</string>
+			<string>identifier "libmpv.2" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libmujs.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			DkOXRq7EeAb0S5xPhRYlcRJ6waI=
+			xAUZk92P7sxT0VfVgpIPok5mWUY=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"0e439746aec47806f44b9c4f85162571127ac1a2"</string>
+			<string>identifier libmujs and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libogg.0.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			gUR6yX58rHCEVCvQki+oFYzAP+Y=
+			4+u9f08JGyqoVAcbqLNSQXUKpSQ=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"81447ac97e7cac7084542bd0922fa8158cc03fe6"</string>
+			<string>identifier "libogg.0" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libplacebo.360.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			rt3eZEVGivikJD4Ljir78dGPbrg=
+			Kj5jG/Jmgmp3G0zL604RkKSyE9I=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"aeddde6445468af8a4243e0b8e2afbf1d18f6eb8"</string>
+			<string>identifier "libplacebo.360" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/librubberband.3.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			1SYoaLwpOsGvRdTisMD6YCNKheY=
+			eSgnWSj7295i1cViuFz/ET21fAk=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"d5262868bc293ac1af45d4e2b0c0fa60234a85e6"</string>
+			<string>identifier "librubberband.3" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libsharpyuv.0.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			6vnRicb2wb58TiRamH8owrmZKIY=
+			asBD35c0NzV+zIAbOHSBNInu8cQ=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"eaf9d189c6f6c1be7c4e245a987f28c2b9992886"</string>
+			<string>identifier "libsharpyuv.0" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libsoxr.0.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			yH3MzGQNn8TCwlgk/+rrXHZbHeA=
+			nDQtA0tRJ96K9Hp/oIDu+EalZoM=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"c87dcccc640d9fc4c2c25824ffeaeb5c765b1de0"</string>
+			<string>identifier "libsoxr.0" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libspeex.1.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			ZnjuBA3SXCR5FMsGl1RVtgxyv+U=
+			V8wdBr0aOGIW1amVuFPFN31dWYc=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"6678ee040dd25c247914cb06975455b60c72bfe5"</string>
+			<string>identifier "libspeex.1" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libswresample.7.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			LFCUUp8tO3VizhsO53ZzVQHmnhs=
+			IOweSpkO3Uc3HRNA3e18SHZhIV0=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"2c5094529f2d3b7562ce1b0ee776735501e69e1b"</string>
+			<string>identifier "libswresample.7" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libswscale.10.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			xXwI/napXBRYuwtJ8ifbEF2XHnE=
+			fK9fq9sAWoJ5QcRRUuVzGdsvuqs=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"c57c08fe76a95c1458bb0b49f227db105d971e71"</string>
+			<string>identifier "libswscale.10" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libuchardet.0.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			YBoq3U1aIl6N4HuEK9/Oxu1FIj8=
+			nrMjjby8uIe7NULqGrssCFaea64=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"601a2add4d5a225e8de07b842bdfcec6ed45223f"</string>
+			<string>identifier "libuchardet.0" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libudfread.3.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			FB7esn4pDb9dTb19Tc+h8eNdtw8=
+			m2img/GqqfaP9HiT/KhIywtHIYY=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"141edeb27e290dbf5d4dbd7d4dcfa1f1e35db70f"</string>
+			<string>identifier "libudfread.3" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libunibreak.7.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			4GfBLhE26amenamJnmIJpPt7TqQ=
+			u1I27ojo+KA603eKnn2O9T5gEIs=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"e067c12e1136e9a99e9da9899e6209a4fb7b4ea4"</string>
+			<string>identifier "libunibreak.7" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libvorbis.0.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			nD39kC5wHiHWIYe5jBbD7XMXr1I=
+			gqgDMx+gTuevLqxY5V1Muxo2XKE=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"9c3dfd902e701e21d62187b98c16c3ed7317af52"</string>
+			<string>identifier "libvorbis.0" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libvorbisenc.2.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			KYgisjp8rHxnIp62wDye+xumq8I=
+			6P363C2Qk5R8n5LS5OvUbPjiZ1s=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"298822b23a7cac7c67229eb6c03c9efb1ba6abc2"</string>
+			<string>identifier "libvorbisenc.2" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libwebp.7.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			nl6Gm1f9UFYm4QvITsLR57dbpX4=
+			O8kLG8jBsCU6OmrVBElpPyWLDE4=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"9e5e869b57fd505626e10bc84ec2d1e7b75ba57e"</string>
+			<string>identifier "libwebp.7" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libwebpmux.3.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			S1h1HOIzQaDI3eDlwwjAQONWQ/U=
+			l6aLJWt8oJ0qZjLhP8uGT5TaJ24=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"4b58751ce23341a0c8dde0e5c308c040e35643f5"</string>
+			<string>identifier "libwebpmux.3" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libzimg.2.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			lDsVOTJyGK2FeoJoCv4/JUXuf10=
+			eK3uCvMxC60DBqEpOBwGpKS0/gg=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"943b1539327218ad857a82680afe3f2545ee7f5d"</string>
+			<string>identifier "libzimg.2" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Frameworks/libzstd.1.dylib</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			NGl+XnQqcDpWBfEFddQk1HDaSGQ=
+			jX61v/qVkgeLWtMsa6CI5zhJKQU=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"34697e5e742a703a5605f10575d424d470da4864"</string>
+			<string>identifier "libzstd.1" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Resources/LICENSE</key>
 		<dict>
@@ -475,7 +475,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Im96nDnL4alyyBXACF1sYZvFeoyEa1sQSnP9CPS3CAw=
+			nj1OUufb70kFEkVFcx1RHm53YyPKkmlnPZUpVEyMY4Q=
 			</data>
 		</dict>
 	</dict>

@@ -15,7 +15,7 @@
 <key>NSSupportsAutomaticGraphicsSwitching</key><true/>
 <key>NSPrincipalClass</key><string>NSApplication</string>
 <key>SUFeedURL</key><string>https://github.com/mrkheradmand/LolaPlayer/releases/latest/download/appcast.xml</string>
-<key>SUPublicEDKey</key><string></string>
+<key>SUPublicEDKey</key><string>x7xkgId4miulJm9um2JvMVvNt6NkVckVKe46WVMlOvE=</string>
 <key>SUEnableAutomaticChecks</key><true/>
 <key>SUScheduledCheckInterval</key><integer>86400</integer>
 <key>SUAllowsAutomaticUpdates</key><true/>

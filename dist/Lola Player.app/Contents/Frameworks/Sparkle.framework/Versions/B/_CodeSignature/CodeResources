@@ -346,10 +346,10 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			UnRLfQ9XYTAXPXpSLDgWqj/Cj0E=
+			GXWIPYlzw9U3xasfmHNnr8cvmS4=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"52744b7d0f576130173d7a522c3816aa3fc28f41" or cdhash H"a4b95e8e8e93eb0111648c9b07d1dbcabdffb513"</string>
+			<string>identifier Autoupdate and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>Headers/SPUAppcastSigningValidationStatus.h</key>
 		<dict>
@@ -929,28 +929,28 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			Yw+Dyw2ODr0WC2UDFSmdRqCuPl8=
+			kFbUFfKVU9G+GZ3LmE29erAzyAg=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"630f83cb0d8e0ebd160b650315299d46a0ae3e5f" or cdhash H"7b6658be0c492763e2e4ac29e3cbdcd8a8a22ce2"</string>
+			<string>identifier "org.sparkle-project.Sparkle.Updater" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>XPCServices/Downloader.xpc</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			7DmK2SbmHbfQRjvOo9J5R/xtnI8=
+			hMe2b9ayZ5goVzRuM3/u51+GGmo=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"ec398ad926e61db7d0463bcea3d27947fc6d9c8f" or cdhash H"545d49a30802efcc2224672b29076f9ad1f0b6ea"</string>
+			<string>identifier "org.sparkle-project.DownloaderService" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 		<key>XPCServices/Installer.xpc</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			Zk/CXm2AtmBTGz95N3/tzp4xV2Y=
+			jtOBpb9r8z3+WERrFkAKtAzomyI=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"664fc25e6d80b660531b3f79377fedce9e315766" or cdhash H"2594b685285197f0cec43662ef703652558c8523"</string>
+			<string>identifier "org.sparkle-project.InstallerLauncher" and certificate leaf = H"c511e169f824074edde2b674bfafe1c2f7225351"</string>
 		</dict>
 	</dict>
 	<key>rules</key>
