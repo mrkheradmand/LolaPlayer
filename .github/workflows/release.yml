@@ -135,9 +135,24 @@ jobs:
             "$STAGE"
 
           cp "$STAGE/appcast.xml" "dist/releases/appcast.xml"
+          # generate_appcast names deltas after the app ("Lola Player81-80.delta"), but GitHub rewrites spaces
+          # in asset names to dots, which would break the appcast URL. Remove the spaces and fix the URL to match.
           for DELTA in "$STAGE"/*.delta; do
-            [[ -e "$DELTA" ]] && cp "$DELTA" "dist/releases/"
+            [[ -e "$DELTA" ]] || continue
+            ORIGINAL="$(basename "$DELTA")"
+            SAFE="${ORIGINAL// /}"
+            cp "$DELTA" "dist/releases/$SAFE"
+            if [[ "$SAFE" != "$ORIGINAL" ]]; then
+              python3 - "$ORIGINAL" "$SAFE" <<'PY'
+          import pathlib, sys, urllib.parse
+          path = pathlib.Path('dist/releases/appcast.xml')
+          text = path.read_text()
+          text = text.replace(urllib.parse.quote(sys.argv[1]), sys.argv[2])
+          path.write_text(text)
+          PY
+            fi
           done
+          grep -c "%20" dist/releases/appcast.xml && { echo "appcast.xml still contains encoded spaces" >&2; exit 1; } || true
           ls -lh dist/releases/
       - name: Upload verified assets and publish release
         env:

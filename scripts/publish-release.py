@@ -6,6 +6,7 @@ import importlib.util
 import json
 from pathlib import Path
 import subprocess
+import time
 
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location('release_metadata', ROOT/'scripts/release-metadata.py')
@@ -13,7 +14,11 @@ release_metadata = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(release_metadata)
 
 
-def api(run, endpoint, *, method='GET', payload=None, paginate=False):
+TRANSIENT = ('unexpected end of json', 'http 5', 'timeout', 'timed out', 'connection', 'eof', 'rate limit')
+
+
+def api(run, endpoint, *, method='GET', payload=None, paginate=False, attempts=4, sleep=None):
+    """Call the GitHub API, retrying truncated/empty responses and 5xx errors (never auth or 4xx errors)."""
     args = ['gh', 'api', endpoint, '--method', method]
     options = {'capture_output': True, 'text': True}
     if paginate:
@@ -21,11 +26,21 @@ def api(run, endpoint, *, method='GET', payload=None, paginate=False):
     if payload is not None:
         args.extend(['--input', '-'])
         options['input'] = json.dumps(payload)
-    response = run(args, **options)
-    if response.returncode:
-        detail = response.stderr.strip() or response.stdout.strip() or f'exit status {response.returncode}'
-        raise RuntimeError(f'GitHub API {method} {endpoint} failed: {detail}')
-    return json.loads(response.stdout)
+    for attempt in range(1, attempts+1):
+        response = run(args, **options)
+        if response.returncode:
+            detail = response.stderr.strip() or response.stdout.strip() or f'exit status {response.returncode}'
+            error = RuntimeError(f'GitHub API {method} {endpoint} failed: {detail}')
+            transient = any(word in detail.lower() for word in TRANSIENT)
+        else:
+            try:
+                return json.loads(response.stdout)
+            except json.JSONDecodeError as problem:
+                error = RuntimeError(f'GitHub API {method} {endpoint} returned unreadable JSON: {problem}')
+                transient = True
+        if not transient or attempt == attempts:
+            raise error
+        (sleep or time.sleep)(2**attempt)
 
 
 def publish(root, tag, repo, run=subprocess.run):
@@ -69,9 +84,17 @@ def publish(root, tag, repo, run=subprocess.run):
     if existing is None:
         # Preserve --verify-tag behavior: never create a tag implicitly.
         api(run, f'repos/{repo}/git/ref/tags/{tag}')
-        existing = api(run, releases, method='POST', payload={
-            'tag_name': tag, 'name': f'Lola Player {result["version"]}',
-            'body': result['notes'], 'draft': True})
+        try:
+            existing = api(run, releases, method='POST', payload={
+                'tag_name': tag, 'name': f'Lola Player {result["version"]}',
+                'body': result['notes'], 'draft': True})
+        except RuntimeError:
+            # GitHub may have created the draft even though its response was lost; adopt it instead of failing.
+            pages = api(run, releases+'?per_page=100', paginate=True)
+            matches = [item for page in pages for item in page if item['tag_name'] == tag and item['draft']]
+            if len(matches) != 1:
+                raise
+            existing = matches[0]
     release_id = existing['id']
     if not isinstance(release_id, int) or existing['tag_name'] != tag or not existing['draft']:
         raise ValueError('GitHub did not return the expected draft release')

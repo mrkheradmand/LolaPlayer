@@ -233,6 +233,42 @@ class ReleaseTests(unittest.TestCase):
                     self.assertNotIn('Already published', body)
                 self.assertIn('- Earlier feature.', (self.root/'.build/release/release-notes.md').read_text())
 
+    def test_truncated_api_response_is_retried_and_auth_errors_are_not(self):
+        outputs = [subprocess.CompletedProcess([], 0, '', ''), subprocess.CompletedProcess([], 0, '{"ok": true}', '')]
+        calls = []
+        def run(args, **kwargs):
+            calls.append(args)
+            return outputs.pop(0)
+        self.assertEqual(publisher.api(run, 'x', sleep=lambda _: None), {'ok': True})
+        self.assertEqual(len(calls), 2)
+        calls.clear()
+        def denied(args, **kwargs):
+            calls.append(args)
+            return subprocess.CompletedProcess(args, 1, '', 'HTTP 401: Bad credentials')
+        with self.assertRaises(RuntimeError):
+            publisher.api(denied, 'x', sleep=lambda _: None)
+        self.assertEqual(len(calls), 1)
+
+    def test_lost_post_response_adopts_the_draft_that_was_created(self):
+        base = self.fake_gh()
+        state = {'posted': False}
+        def run(args, **kwargs):
+            if args[1] == 'api' and args[args.index('--method')+1] == 'POST':
+                state['posted'] = True
+                return subprocess.CompletedProcess(args, 1, '', 'unexpected end of JSON input')
+            if args[1] == 'api' and '?per_page=' in args[2] and state['posted']:
+                draft = json.loads(base(args, **kwargs).stdout)
+                draft[0].append({'id': 42, 'tag_name': 'v1.2.3', 'draft': True})
+                return subprocess.CompletedProcess(args, 0, json.dumps(draft), '')
+            return base(args, **kwargs)
+        original = publisher.time.sleep
+        publisher.time.sleep = lambda _: None
+        try:
+            publisher.publish(self.root, 'v1.2.3', 'owner/repo', run=run)
+        finally:
+            publisher.time.sleep = original
+        self.assertTrue(state['posted'])
+
     def test_runtime_tampering_is_rejected(self):
         digest = hashlib.sha256(self.dmg.read_bytes()).hexdigest()
         runtime.verify(self.dmg, digest)
