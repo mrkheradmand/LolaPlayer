@@ -1,5 +1,19 @@
 # Lola Player versions
 
+## 1.28.0 (build 82) — 2026-12-10
+
+### Added
+
+- Added Check for Updates… to the Lola Player app menu, plus Check interval (Daily, Weekly, Monthly) and Check for updates on app open (in background) options in Settings -> General -> Updates.
+
+### Modified
+
+- Kept the Sparkle update window open with an in-place You’re Up to Date message when no newer update is available.
+
+### Removed
+
+- None
+
 ## 1.27.1 (build 81) — 2026-12-10
 
 ### Added

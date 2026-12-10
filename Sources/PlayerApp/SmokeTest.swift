@@ -910,8 +910,8 @@ private final class DragProbeView: PlayerMouseView {
                         host.layoutSubtreeIfNeeded()
                         try check(host.fittingSize.width >= 700 && host.fittingSize.height > 0, "Settings \(page.rawValue) page lays out at its intended size")
                     }
-                    try check(NSApp.mainMenu?.items.first?.submenu?.items.contains(where: { $0.title == "Check for Updates…" }) == false,
-                        "Manual update checking is accessed through About rather than Settings or a duplicate menu item"); model.window?.makeKeyAndOrderFront(nil)
+                    try check(NSApp.mainMenu?.items.first?.submenu?.items.contains(where: { $0.title == "Check for Updates…" }) == true,
+                        "App menu includes Check for Updates…"); model.window?.makeKeyAndOrderFront(nil)
                     model.updateAvailability = .notChecked
                 }
                 model.dismissUpdate()

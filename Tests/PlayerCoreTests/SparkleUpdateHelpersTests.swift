@@ -55,4 +55,14 @@ struct SparkleUpdateHelpersTests {
         #expect(!SparkleFeedConfiguration.hasConfiguredPublicKey("   "))
         #expect(SparkleFeedConfiguration.hasConfiguredPublicKey("abc123=="))
     }
+
+    @Test func updateCheckIntervalValuesAndFallback() {
+        #expect(UpdateCheckInterval.daily.seconds == 86_400)
+        #expect(UpdateCheckInterval.weekly.seconds == 604_800)
+        #expect(UpdateCheckInterval.monthly.seconds == 2_592_000)
+        #expect(UpdateCheckInterval(rawOrDefault: "Weekly") == .weekly)
+        #expect(UpdateCheckInterval(rawOrDefault: "Monthly") == .monthly)
+        #expect(UpdateCheckInterval(rawOrDefault: nil) == .daily)
+        #expect(UpdateCheckInterval(rawOrDefault: "Invalid") == .daily)
+    }
 }

@@ -3,22 +3,33 @@ import Foundation
 import PlayerCore
 
 extension PlayerModel {
-    func startAutomaticUpdateChecks() {
+    func startAutomaticUpdateChecks(onLaunch: Bool = false) {
         automaticUpdateTask?.cancel()
         automaticUpdateTask = nil
         sparkleUpdater.configure(model: self)
         if sparkleUpdater.isActive {
             sparkleUpdater.syncAutomaticChecks(automaticUpdateChecks)
             sparkleUpdater.syncAutomaticDownloads(automaticUpdateDownloads)
+            sparkleUpdater.syncCheckInterval(updateCheckInterval.seconds)
+            if onLaunch && checkUpdatesOnAppOpen {
+                sparkleUpdater.checkForUpdates(manual: false)
+            }
             return
         }
-        guard automaticUpdateChecks, !CommandLine.arguments.contains("--smoke-test") else { return }
+        guard automaticUpdateChecks || (onLaunch && checkUpdatesOnAppOpen),
+              !CommandLine.arguments.contains("--smoke-test") else { return }
+        let interval = updateCheckInterval.seconds
         let previousCheck = updateCheckTask
         automaticUpdateTask = Task { [weak self] in
             await previousCheck?.value
+            var checkNow = onLaunch && (self?.checkUpdatesOnAppOpen == true)
             while !Task.isCancelled {
-                self?.checkForUpdates(manual: false)
-                do { try await Task.sleep(for: .seconds(24 * 60 * 60)) }
+                if checkNow {
+                    self?.checkForUpdates(manual: false)
+                }
+                guard self?.automaticUpdateChecks == true else { return }
+                checkNow = true
+                do { try await Task.sleep(for: .seconds(interval)) }
                 catch { return }
             }
         }

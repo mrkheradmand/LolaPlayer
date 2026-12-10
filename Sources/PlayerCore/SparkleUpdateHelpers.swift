@@ -124,3 +124,25 @@ public enum SparkleFeedConfiguration {
         return !key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 }
+
+public enum UpdateCheckInterval: String, CaseIterable, Codable, Sendable {
+    case daily = "Daily"
+    case weekly = "Weekly"
+    case monthly = "Monthly"
+
+    public var seconds: TimeInterval {
+        switch self {
+        case .daily: 24 * 60 * 60
+        case .weekly: 7 * 24 * 60 * 60
+        case .monthly: 30 * 24 * 60 * 60
+        }
+    }
+
+    public init(rawOrDefault value: String?) {
+        if let value, let parsed = Self(rawValue: value) {
+            self = parsed
+        } else {
+            self = .daily
+        }
+    }
+}

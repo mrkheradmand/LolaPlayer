@@ -108,9 +108,18 @@ struct SettingsView: View {
                 preference("Show last-played media name", detail: "Display the filename on the welcome screen’s Resume button.", value: $model.showLastPlayedMediaName)
             }
             card("Updates") {
-                preference("Automatically check for updates", detail: "Check for new releases at launch and once a day.", value: $model.automaticUpdateChecks)
+                preference("Automatically check for updates", detail: "Check for new releases on a schedule.", value: $model.automaticUpdateChecks)
+                Divider()
+                setting("Check interval") {
+                    Picker("Check interval", selection: $model.updateCheckInterval) {
+                        ForEach(UpdateCheckInterval.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                    }.labelsHidden().frame(width: 125)
+                }
                 Divider()
                 preference("Automatically download updates", detail: "Download verified updates in the background so they are ready to install.", value: $model.automaticUpdateDownloads)
+                Divider()
+                Toggle("Check for updates on app open (in background)", isOn: $model.checkUpdatesOnAppOpen)
+                    .toggleStyle(.checkbox).font(.system(size: 13))
             }
             HStack(spacing: 8) {
                 Image(systemName: "keyboard").foregroundStyle(.secondary)

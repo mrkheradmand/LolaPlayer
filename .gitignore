@@ -8,6 +8,7 @@ Runtime/Frameworks/
 Runtime/source.json
 __pycache__/
 dist/releases/
+dist/Lola Player.app/
 .vscode/
 DeveloperDocs/
 dist/releases/old/

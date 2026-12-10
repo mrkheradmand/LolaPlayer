@@ -198,6 +198,20 @@ enum LibraryTab: String, CaseIterable { case playlist = "Playlist", history = "H
             sparkleUpdater.syncAutomaticDownloads(automaticUpdateDownloads)
         }
     }
+    var updateCheckInterval = UpdateCheckInterval(rawOrDefault: UserDefaults.standard.string(forKey: "updateCheckInterval")) {
+        didSet {
+            guard !CommandLine.arguments.contains("--smoke-test") else { return }
+            UserDefaults.standard.set(updateCheckInterval.rawValue, forKey: "updateCheckInterval")
+            sparkleUpdater.syncCheckInterval(updateCheckInterval.seconds)
+            startAutomaticUpdateChecks()
+        }
+    }
+    var checkUpdatesOnAppOpen = UserDefaults.standard.object(forKey: "checkUpdatesOnAppOpen") as? Bool ?? true {
+        didSet {
+            guard !CommandLine.arguments.contains("--smoke-test") else { return }
+            UserDefaults.standard.set(checkUpdatesOnAppOpen, forKey: "checkUpdatesOnAppOpen")
+        }
+    }
     var updateAvailability: UpdateAvailability = .notChecked
     var availableUpdate: ReleaseUpdate?
     var updateCheckStatus = ""

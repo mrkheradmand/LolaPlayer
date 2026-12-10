@@ -172,7 +172,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         if let index = CommandLine.arguments.firstIndex(of: "--smoke-test"), CommandLine.arguments.count > index + 1 {
             SmokeTest.run(model: model, root: URL(fileURLWithPath: CommandLine.arguments[index + 1])); return
         }
-        model.startAutomaticUpdateChecks()
+        model.startAutomaticUpdateChecks(onLaunch: true)
         let arguments = CommandLine.arguments.dropFirst().filter { !$0.hasPrefix("-") }.map { value in
             if let url = URL(string: value), url.scheme != nil { return url }
             return URL(fileURLWithPath: value)
@@ -268,6 +268,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         let bar = PlayerMenu(); NSApp.mainMenu = bar
         let app = submenu(bar, "Lola Player")
         item(app, "About Lola Player", key: "a") { self.showAbout() }
+        item(app, "Check for Updates…") { self.model.checkForUpdates(manual: true) }
         item(app, "Settings…", key: ",") { self.model.settingsOpen = true }
         app.addItem(.separator()); item(app, "Hide Lola Player", key: "h") { NSApp.hide(nil) }
         item(app, "Quit Lola Player", key: "q") { NSApp.terminate(nil) }

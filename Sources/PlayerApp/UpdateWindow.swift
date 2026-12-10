@@ -204,9 +204,10 @@ private struct UpdateWindowView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
 
         case .upToDate:
-            Text("No newer updates were found.")
+            Text("There is no new update available. You are on the latest version of Lola Player.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
 
         case .error(let message):
