@@ -148,7 +148,9 @@ struct LibraryView: View {
                             }
                             .contextMenu {
                                 Button("Play") { model.play(record.id) }
-                                Button("Add to Playlist") { if !model.queue.contains(record.id) { model.queue.append(record.id) } }
+                                if model.tab != .playlist {
+                                    Button("Add to Playlist") { if !model.queue.contains(record.id) { model.queue.append(record.id) } }
+                                }
                                 if record.location.isFileURL {
                                     Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([model.library.resolve(record.id) ?? record.location]) }
                                     Button("Relocate File…") { model.relocate(record) }
@@ -431,6 +433,47 @@ final class PlaylistDragSurfaceView: NSView, NSDraggingSource {
     }
     override var isFlipped: Bool { true }
     override var acceptsFirstResponder: Bool { true }
+
+    override func menu(for event: NSEvent) -> NSMenu? {
+        guard let source, let model, let record = model.library.record(source) else { return nil }
+        let menu = NSMenu()
+        let playItem = NSMenuItem(title: "Play", action: #selector(playContextItem), keyEquivalent: "")
+        playItem.target = self
+        menu.addItem(playItem)
+        if record.location.isFileURL {
+            let finderItem = NSMenuItem(title: "Show in Finder", action: #selector(showContextItemInFinder), keyEquivalent: "")
+            finderItem.target = self
+            menu.addItem(finderItem)
+            let relocateItem = NSMenuItem(title: "Relocate File…", action: #selector(relocateContextItem), keyEquivalent: "")
+            relocateItem.target = self
+            menu.addItem(relocateItem)
+        }
+        menu.addItem(.separator())
+        let removeItem = NSMenuItem(title: "Remove from Playlist", action: #selector(removeContextItemFromPlaylist), keyEquivalent: "")
+        removeItem.target = self
+        menu.addItem(removeItem)
+        return menu
+    }
+
+    @objc private func playContextItem() {
+        guard let source else { return }
+        model?.play(source)
+    }
+
+    @objc private func showContextItemInFinder() {
+        guard let source, let model, let record = model.library.record(source) else { return }
+        NSWorkspace.shared.activateFileViewerSelecting([model.library.resolve(record.id) ?? record.location])
+    }
+
+    @objc private func relocateContextItem() {
+        guard let source, let model, let record = model.library.record(source) else { return }
+        model.relocate(record)
+    }
+
+    @objc private func removeContextItemFromPlaylist() {
+        guard let source, let model, let record = model.library.record(source) else { return }
+        model.removeFromPlaylist(record)
+    }
 
     override func mouseDown(with event: NSEvent) {
         guard let source, let model, let window else { return }

@@ -1,5 +1,19 @@
 # Lola Player versions
 
+## 1.26.0 (build 79) — 2026-12-10
+
+### Added
+
+- Added a right-click context menu for each item in Library -> Playlist with Play, Show in Finder, Relocate File…, and Remove from Playlist.
+
+### Modified
+
+- None
+
+### Removed
+
+- None
+
 ## 1.25.1 (build 78) — 2026-12-06
 
 ### Added
