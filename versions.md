@@ -1,5 +1,19 @@
 # Lola Player versions
 
+## 1.29.0 (build 85) — 2026-12-13
+
+### Added
+
+- Added Subtitle track submenu, Show Playlist, Show History, and Settings options to the player right-click menu.
+
+### Modified
+
+- Renamed 'Show All Bookmarks' to 'Show Bookmarks' in the player right-click menu.
+
+### Removed
+
+- None.
+
 ## 1.28.2 (build 84) — 2026-12-10
 
 ### Added

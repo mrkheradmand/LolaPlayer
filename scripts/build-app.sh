@@ -77,7 +77,8 @@ fi
 sign_binary "$APP"
 
 if [[ "${LOLA_ALLOW_UNTRUSTED_SELF_SIGNED:-0}" == "1" && "$SIGN_IDENTITY" != "-" ]]; then
-    codesign -dvv "$APP" 2>&1 | grep -Fq "Authority=$SIGN_IDENTITY" || {
+    CODESIGN_INFO="$(codesign -dvv "$APP" 2>&1)"
+    printf '%s\n' "$CODESIGN_INFO" | grep -Fq "Authority=$SIGN_IDENTITY" || {
         echo "Signature authority mismatch on $APP" >&2
         exit 1
     }
@@ -87,9 +88,13 @@ fi
 
 FINAL="$PWD/dist/Lola Player.app"
 mkdir -p "$PWD/dist"
+PREVIOUS=""
 if [[ -d "$FINAL" ]]; then
     PREVIOUS="$(mktemp -d "$PWD/.build/app-previous.XXXXXX")"
     mv "$FINAL" "$PREVIOUS/Lola Player.app"
 fi
 mv "$APP" "$FINAL"
+if [[ -n "$PREVIOUS" ]]; then
+    rm -rf "$PREVIOUS"
+fi
 echo "Built: $FINAL"

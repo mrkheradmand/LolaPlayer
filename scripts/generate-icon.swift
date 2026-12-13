@@ -15,16 +15,25 @@ guard let source = CGImageSourceCreateWithURL(sourceURL as CFURL, nil),
     fatalError("Icon source must be a readable square image")
 }
 
-func appendLength(_ value: Int, to data: inout Data) {
-    var length = UInt32(value).bigEndian
-    withUnsafeBytes(of: &length) { data.append(contentsOf: $0) }
-}
+let iconsetURL = destinationURL.deletingLastPathComponent()
+    .appendingPathComponent(".LolaPlayer-\(UUID().uuidString).iconset", isDirectory: true)
+try FileManager.default.createDirectory(at: iconsetURL, withIntermediateDirectories: true)
+defer { try? FileManager.default.removeItem(at: iconsetURL) }
 
-var chunks = Data()
-for (type, pixels) in [("icp4", 16), ("icp5", 32), ("icp6", 64),
-                       ("ic07", 128), ("ic08", 256), ("ic09", 512),
-                       ("ic10", 1024), ("ic11", 32), ("ic12", 64),
-                       ("ic13", 256), ("ic14", 512)] {
+let specs: [(String, Int)] = [
+    ("icon_16x16.png", 16),
+    ("icon_16x16@2x.png", 32),
+    ("icon_32x32.png", 32),
+    ("icon_32x32@2x.png", 64),
+    ("icon_128x128.png", 128),
+    ("icon_128x128@2x.png", 256),
+    ("icon_256x256.png", 256),
+    ("icon_256x256@2x.png", 512),
+    ("icon_512x512.png", 512),
+    ("icon_512x512@2x.png", 1024),
+]
+
+for (filename, pixels) in specs {
     guard let context = CGContext(data: nil, width: pixels, height: pixels,
                                   bitsPerComponent: 8, bytesPerRow: pixels * 4,
                                   space: CGColorSpaceCreateDeviceRGB(),
@@ -35,19 +44,21 @@ for (type, pixels) in [("icp4", 16), ("icp5", 32), ("icp6", 64),
     let canvas = CGRect(x: 0, y: 0, width: pixels, height: pixels)
     let inset = CGFloat(pixels) * 0.08
     context.draw(artwork, in: canvas.insetBy(dx: inset, dy: inset))
-    let png = NSMutableData()
+    let fileURL = iconsetURL.appendingPathComponent(filename)
     guard let image = context.makeImage(),
-          let output = CGImageDestinationCreateWithData(png, UTType.png.identifier as CFString, 1, nil) else {
+          let output = CGImageDestinationCreateWithURL(fileURL as CFURL, UTType.png.identifier as CFString, 1, nil) else {
         fatalError("Unable to create PNG representation")
     }
     CGImageDestinationAddImage(output, image, nil)
     guard CGImageDestinationFinalize(output) else { fatalError("Unable to encode icon PNG") }
-    chunks.append(contentsOf: type.utf8)
-    appendLength(png.length + 8, to: &chunks)
-    chunks.append(png as Data)
 }
-var icon = Data("icns".utf8)
-appendLength(chunks.count + 8, to: &icon)
-icon.append(chunks)
-try icon.write(to: destinationURL, options: .atomic)
+
+let process = Process()
+process.executableURL = URL(fileURLWithPath: "/usr/bin/iconutil")
+process.arguments = ["-c", "icns", iconsetURL.path, "-o", destinationURL.path]
+try process.run()
+process.waitUntilExit()
+guard process.terminationStatus == 0 else {
+    fatalError("iconutil failed with exit status \(process.terminationStatus)")
+}
 print("Packaged macOS icon: \(destinationURL.path)")

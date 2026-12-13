@@ -88,11 +88,34 @@ struct PlayerView: View {
                     Button("Bookmark Current Position") { model.addBookmark() }
                     Toggle("Float on Top", isOn: $model.floatEnabled)
                     Divider()
+                    Menu("Subtitle") {
+                        let subTracks = model.tracks.filter { ($0["type"] as? String) == "sub" }
+                        let anySelected = subTracks.contains { ($0["selected"] as? Bool) == true }
+                        Toggle("Disabled", isOn: Binding(
+                            get: { !anySelected },
+                            set: { _ in model.engine?.setProperty("sid", value: "no") }
+                        ))
+                        ForEach(Array(subTracks.enumerated()), id: \.offset) { _, track in
+                            if let id = track["id"] as? Int {
+                                let title = ["Track \(id)", track["title"] as? String, track["lang"] as? String, track["codec"] as? String]
+                                    .compactMap { $0 }
+                                    .joined(separator: " · ")
+                                Toggle(title, isOn: Binding(
+                                    get: { (track["selected"] as? Bool) == true },
+                                    set: { _ in model.engine?.setProperty("sid", value: String(id)) }
+                                ))
+                            }
+                        }
+                    }
+                    Divider()
                     Button("Open File…") { model.openPanel() }
-                    Button("Show All Bookmarks") { model.show(.bookmarks) }
+                    Button("Show Playlist") { model.show(.playlist) }
+                    Button("Show History") { model.show(.history) }
+                    Button("Show Bookmarks") { model.show(.bookmarks) }
                     Button(model.mediaOnly ? "Show Full Interface (1)" : "Media Only (2)") { model.setMediaOnly(!model.mediaOnly) }
                     Button("Enter Full Screen") { model.window?.toggleFullScreen(nil) }
                     Divider()
+                    Button("Settings") { model.settingsOpen = true }
                     Button("Close") { model.closePlayerWindow() }
                     Button("Quit") { NSApp.terminate(nil) }
                 }
