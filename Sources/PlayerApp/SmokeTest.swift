@@ -1161,9 +1161,9 @@ private final class DragProbeView: PlayerMouseView {
                 model.rememberWindowGeometry = true
                 model.setMediaOnly(true)
                 try check(model.mediaAspectRatio > 0 && abs(model.window!.frame.height
-                    - (model.window!.frame.width / model.mediaAspectRatio + MediaWindowLayout.progressHeight)) < 1
+                    - model.window!.frame.width / model.mediaAspectRatio) < 1
                     && abs(model.window!.frame.maxY - originalTop) < 1,
-                    "2 fits window height to the video plus progress strip without moving the media top")
+                    "2 fits window height to the video aspect ratio without moving the media top")
                 let fittedSize = model.window!.frame.size
                 model.saveWindowGeometry(to: geometryDefaults)
                 try check(geometryDefaults.string(forKey: "playerWindowFrame").map(NSRectFromString) == originalFrame,
@@ -1177,6 +1177,10 @@ private final class DragProbeView: PlayerMouseView {
                 try check(model.window!.frame.size == fittedSize, "Repeated 2 does not overwrite the saved interface size")
                 try await Task.sleep(for: .milliseconds(200))
                 try check(abs(videoTop() - originalVideoTop) < 1, "Hiding the title bar leaves the actual video surface at the same screen height")
+                let mediaOnlyVideoFrame = model.window!.convertToScreen(model.engine!.convert(model.engine!.bounds, to: nil))
+                try check(abs(mediaOnlyVideoFrame.height - model.window!.frame.height) < 1
+                    && abs(mediaOnlyVideoFrame.minY - model.window!.frame.minY) < 1,
+                    "Media-only video fills the full window height with no black strip below")
                 model.timelinePreview.hoverX = 100
                 try await waitFor { model.timelinePreview.image != nil }
                 try check(model.timelinePreview.represented != nil && model.paused,

@@ -73,12 +73,11 @@ struct PlayerView: View {
                     }
                 }
                 .overlay(alignment: .bottom) {
-                    if model.isFullScreen {
-                        if model.mediaOnly { mediaOnlyTimeline }
-                        else if !model.fullScreenControlsHidden {
-                            controls
-                                .background(Color(nsColor: NSColor(white: 0.12, alpha: 0.95)))
-                        }
+                    if model.mediaOnly {
+                        mediaOnlyTimeline
+                    } else if model.isFullScreen && !model.fullScreenControlsHidden {
+                        controls
+                            .background(Color(nsColor: NSColor(white: 0.12, alpha: 0.95)))
                     }
                 }
                 .overlay { PlaybackClickFeedbackView(feedback: model.playbackClickFeedback) }
@@ -119,9 +118,8 @@ struct PlayerView: View {
                     Button("Close") { model.closePlayerWindow() }
                     Button("Quit") { NSApp.terminate(nil) }
                 }
-                if !model.isFullScreen {
-                    if model.mediaOnly { mediaOnlyTimeline.background(.black) }
-                    else { controls }
+                if !model.isFullScreen && !model.mediaOnly {
+                    controls
                 }
             }
         }

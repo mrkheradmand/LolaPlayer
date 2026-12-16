@@ -26,7 +26,7 @@ This is an independent implementation of the core free-player workflow. It is **
 
 | App information | Value |
 | --- | --- |
-| Version | 1.29.0, build 85 |
+| Version | 1.29.1, build 86 |
 | Bundle identifier | `local.lolaplayer.app` |
 | Current packaged architecture | Apple Silicon / arm64 |
 | macOS requirement | macOS 27 or later |
@@ -173,7 +173,7 @@ Input details:
 
 ### Media-only view
 
-Press **2** to remove the window title bar, window buttons, and bottom playback controls from the visible layout. Only the media and seekable progress bar remain. The bar hides after five seconds without mouse movement over the player window (even when the pointer rests inside it) and reappears immediately when the mouse moves over the visible player window; moving the mouse outside the player or over an overlapping window does not reveal it. A seek drag keeps the bar visible until release. The window fits the video’s display aspect ratio plus the 24-point progress strip, removing player-generated letterboxing from the old window shape. The media’s top edge stays at the same screen position when the title bar is hidden or restored, avoiding cumulative upward movement; portrait videos also narrow to fit the screen. Compact resizing preserves that aspect ratio. Press **1** to restore the saved window size, title bar, controls, and minimum-size constraints. The detached Library remains independently available in either mode. Full-screen windows keep their full-screen bounds; fitting/restoration applies when leaving full screen. Embedded black bars in a video file are not cropped. The mode starts off each launch and does not affect playback, floating, or bookmarks.
+Press **2** to remove the window title bar, window buttons, and bottom playback controls from the visible layout. Only the media and an overlaid seekable progress bar at the bottom of the player area remain. The bar hides after five seconds without mouse movement over the player window (even when the pointer rests inside it) and reappears immediately when the mouse moves over the visible player window; moving the mouse outside the player or over an overlapping window does not reveal it. A seek drag keeps the bar visible until release. The window fits the video’s display aspect ratio directly without reserving a bottom strip, so hiding the bar leaves no black section below the player area and removes player-generated letterboxing. The media’s top edge stays at the same screen position when the title bar is hidden or restored, avoiding cumulative upward movement; portrait videos also narrow to fit the screen. Compact resizing preserves that aspect ratio. Press **1** to restore the saved window size, title bar, controls, and minimum-size constraints. The detached Library remains independently available in either mode. Full-screen windows keep their full-screen bounds; fitting/restoration applies when leaving full screen. Embedded black bars in a video file are not cropped. The mode starts off each launch and does not affect playback, floating, or bookmarks.
 
 These unmodified shortcuts are ignored while editing text, in settings, or in a modal dialog. Both views are also available from the **View** menu and the video's right-click menu. Your chosen mode is saved as `mediaOnly` and restored on the next launch, independently of Remember Window Position and Size. The player's right-click menu ends with **Close** and **Quit**. **Close** follows the Keep running when the player window closes setting. **Quit** uses the same shutdown behavior as **⌘Q**. Opening Library preserves media-only mode and the player’s dimensions. The View menu shows 1 and 2 in its shortcut column, with no modifier key required; the shortcuts apply only to the main player window. The player handles Space and these view keys directly at window event dispatch, before the video/SwiftUI responder can consume them. Menu key equivalents use the same guarded handler. Events without an explicit source window use the current key window; events from Library or other auxiliary windows cannot change player mode. Clicking the video explicitly restores keyboard focus to the player. The macOS system menu bar remains available.
 
@@ -349,7 +349,7 @@ Space, 1, and 2 require Lola to be the active, frontmost application and its pla
 | Hide app | ⌘H |
 | Close window / quit | ⌘W / ⌘Q |
 
-Press **1** or **2** without modifier keys while the player window is active. These view shortcuts are inactive while typing, in settings, or in a modal dialog. **1** restores the title bar, playback controls, and previously visible library; **2** fits the window around the media and seek bar; **1** also restores the previous window size.
+Press **1** or **2** without modifier keys while the player window is active. These view shortcuts are inactive while typing, in settings, or in a modal dialog. **1** restores the title bar, playback controls, and previously visible library; **2** fits the window to the media and overlays the seek bar over the player area; **1** also restores the previous window size.
 
 Click the video to play/pause; double-click to toggle full screen; click, hold, and move to drag the window. Hover over the progress bar for a timestamp and local-video thumbnail.
 

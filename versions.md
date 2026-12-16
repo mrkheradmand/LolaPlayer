@@ -1,5 +1,19 @@
 # Lola Player versions
 
+## 1.29.1 (build 86) — 2026-12-16
+
+### Added
+
+- None.
+
+### Modified
+
+- Displayed the media-only (2) seek bar as an overlay over the player area and fitted media-only windows directly to the video aspect ratio so hiding the seek bar leaves no black section below the video, without changing full-interface (1) behavior.
+
+### Removed
+
+- None.
+
 ## 1.29.0 (build 85) — 2026-12-13
 
 ### Added
