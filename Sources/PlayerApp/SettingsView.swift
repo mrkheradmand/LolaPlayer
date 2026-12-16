@@ -153,7 +153,7 @@ struct SettingsView: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text("Amplify video sound")
                             .font(.system(size: 13, weight: .medium))
-                        Text("Boosts quiet audio in 10% steps up to 200%, using dynamic compression and peak limiting to prevent clipping and protect laptop speakers.")
+                        Text("Boosts quiet audio in 10% steps up to 250%, using dynamic compression and peak limiting to prevent clipping and protect laptop speakers.")
                             .font(.caption).foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -186,7 +186,7 @@ struct SettingsView: View {
                     Spacer()
                     Text("Increased by \(AudioAmplification.boostPercent(for: model.audioAmplification))%")
                     Spacer()
-                    Text("200% (+100%)")
+                    Text("250% (+150%)")
                 }
                 .font(.caption2).monospacedDigit().foregroundStyle(.secondary)
             }

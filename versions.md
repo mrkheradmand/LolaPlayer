@@ -1,5 +1,19 @@
 # Lola Player versions
 
+## 1.30.1 (build 88) — 2026-12-16
+
+### Added
+
+- None.
+
+### Modified
+
+- Raised the maximum speaker-safe sound amplification limit from 200% (+100%) to 250% (+150%).
+
+### Removed
+
+- None.
+
 ## 1.30.0 (build 87) — 2026-12-16
 
 ### Added

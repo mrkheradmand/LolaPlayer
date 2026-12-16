@@ -2,10 +2,10 @@ import Foundation
 
 public enum AudioAmplification {
     public static let minimumPercent = 100
-    public static let maximumPercent = 200
+    public static let maximumPercent = 250
     public static let stepPercent = 10
 
-    /// Clamp an amplification percentage to 100...200% in 10% increments.
+    /// Clamp an amplification percentage to 100...250% in 10% increments.
     public static func clamped(_ percent: Double) -> Int {
         guard percent.isFinite else { return minimumPercent }
         let bounded = min(max(percent, Double(minimumPercent)), Double(maximumPercent))

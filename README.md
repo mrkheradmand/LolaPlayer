@@ -36,7 +36,7 @@ After saving a bookmark, click its confirmation within three seconds to open the
 
 Settings shows the app version and build beneath Lola Player in its sidebar.
 
-The amplification button (`100%` / `+10%`…`+100%`) and Settings button sit beside the volume slider. Playback buttons turn green and show a pointing-hand cursor on hover, without a background highlight. Small yellow ticks on the seek bar mark the current file’s bookmarks and update when bookmarks change.
+The amplification button (`100%` / `+10%`…`+150%`) and Settings button sit beside the volume slider. Playback buttons turn green and show a pointing-hand cursor on hover, without a background highlight. Small yellow ticks on the seek bar mark the current file’s bookmarks and update when bookmarks change.
 
 Left and right arrows move the text cursor while editing Library search or a bookmark name; playback seeking is disabled during text entry.
 
@@ -76,7 +76,7 @@ The menu and player window open before your library and playback engine finish l
 - A separate, resizable library window for playlists, history, and bookmarks. It opens beside the player when space allows and floats at the right-center in full screen.
 - Playlists, playback history, shuffle, repeat, and A–B looping. With **Repeat Off**, playback stops at the end of the current file, even if Shuffle is on.
 - Scroll up or down over the active video to raise or lower volume. A mouse wheel changes it in 5% steps; trackpad scrolling offers finer control.
-- Amplify quiet video sound up to **200%** in **10%** steps from the player bar, **Audio** menu (**⌥↑ / ⌥↓**), or **Settings → Playback** seek bar, using dynamic compression and peak limiting to prevent clipping and protect laptop speakers.
+- Amplify quiet video sound up to **250%** in **10%** steps from the player bar, **Audio** menu (**⌥↑ / ⌥↓**), or **Settings → Playback** seek bar, using dynamic compression and peak limiting to prevent clipping and protect laptop speakers.
 - Playback speed from **0.25× to 4×**, frame stepping, and chapter navigation.
 - Audio and subtitle selection, external subtitles, and timing adjustments.
 - Mac media keys and Now Playing controls.
@@ -143,7 +143,7 @@ Copyright © 2026 J Kheradmand. Bundled playback libraries retain their own lice
 
 | App | Release |
 | --- | --- |
-| Version | 1.30.0, build 87 |
+| Version | 1.30.1, build 88 |
 
 
 See [release notes](versions.md) for what's changed.<br>
