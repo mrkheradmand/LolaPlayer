@@ -148,6 +148,48 @@ struct SettingsView: View {
                 Divider()
                 preference("Shuffle", detail: "Randomize file selection when moving to another file.", value: $model.shuffle)
             }
+            card("Sound amplification") {
+                HStack(alignment: .firstTextBaseline) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("Amplify video sound")
+                            .font(.system(size: 13, weight: .medium))
+                        Text("Boosts quiet audio in 10% steps up to 200%, using dynamic compression and peak limiting to prevent clipping and protect laptop speakers.")
+                            .font(.caption).foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Spacer(minLength: 12)
+                    Text(AudioAmplification.increaseSummary(for: model.audioAmplification))
+                        .font(.system(size: 13, weight: .semibold)).monospacedDigit()
+                        .foregroundStyle(model.audioAmplification > AudioAmplification.minimumPercent ? .blue : .secondary)
+                }
+                HStack(spacing: 10) {
+                    Button("-10%") { model.stepAudioAmplification(-1) }
+                        .disabled(model.audioAmplification <= AudioAmplification.minimumPercent)
+                    Slider(
+                        value: Binding(
+                            get: { Double(model.audioAmplification) },
+                            set: { model.changeAudioAmplification($0) }
+                        ),
+                        in: Double(AudioAmplification.minimumPercent)...Double(AudioAmplification.maximumPercent),
+                        step: Double(AudioAmplification.stepPercent)
+                    )
+                    .accessibilityLabel("Sound amplification")
+                    .accessibilityValue(AudioAmplification.increaseSummary(for: model.audioAmplification))
+                    Button("+10%") { model.stepAudioAmplification(1) }
+                        .disabled(model.audioAmplification >= AudioAmplification.maximumPercent)
+                    Button("Reset") { model.changeAudioAmplification(Double(AudioAmplification.minimumPercent)) }
+                        .disabled(model.audioAmplification == AudioAmplification.minimumPercent)
+                }
+                .controlSize(.small)
+                HStack {
+                    Text("100% (+0%)")
+                    Spacer()
+                    Text("Increased by \(AudioAmplification.boostPercent(for: model.audioAmplification))%")
+                    Spacer()
+                    Text("200% (+100%)")
+                }
+                .font(.caption2).monospacedDigit().foregroundStyle(.secondary)
+            }
             card("Synchronization") {
                 setting("Audio delay") { delay($model.audioDelay, property: "audio-delay", label: "Audio delay") }
                 Divider()

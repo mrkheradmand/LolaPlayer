@@ -64,6 +64,7 @@ enum LibraryTab: String, CaseIterable { case playlist = "Playlist", history = "H
     var failed = false
     var speed = 1.0
     var volume = 100.0
+    var audioAmplification = AudioAmplification.minimumPercent
     var muted = false
     private(set) var mediaOnly = false
     private(set) var mediaOnlySeekBarHidden = false
@@ -346,6 +347,7 @@ enum LibraryTab: String, CaseIterable { case playlist = "Playlist", history = "H
             error = view.engineError ?? "libmpv is missing. Run scripts/build-app.sh to bundle the playback runtime."; failed = true; return
         }
         runtimeLibraryPath = path
+        if audioAmplification > AudioAmplification.minimumPercent { applyAudioAmplification() }
         timer = Timer.scheduledTimer(withTimeInterval: 0.15, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.tick() }
         }
@@ -702,6 +704,21 @@ enum LibraryTab: String, CaseIterable { case playlist = "Playlist", history = "H
     func stop() { setPaused(true); seek(0); ended = false; persistPosition(); applyWindowLevel() }
     func changeSpeed(_ value: Double) { speed = min(max(value, 0.25), 4); midi?.rate = speed; engine?.setProperty("speed", value: String(speed)); notify(String(format: "Speed %.2g×", speed)) }
     func changeVolume(_ value: Double) { volume = min(max(value, 0), 100); midi?.volume = muted ? 0 : volume / 100; engine?.setProperty("volume", value: String(volume)) }
+    func changeAudioAmplification(_ value: Double, notifyUser: Bool = false) {
+        let clamped = AudioAmplification.clamped(value)
+        audioAmplification = clamped
+        applyAudioAmplification()
+        if notifyUser {
+            notify("Sound Amplification \(AudioAmplification.increaseSummary(for: clamped))", inMediaOnly: true)
+        }
+    }
+    func stepAudioAmplification(_ steps: Int) {
+        let next = AudioAmplification.stepped(from: audioAmplification, deltaSteps: steps)
+        changeAudioAmplification(Double(next), notifyUser: true)
+    }
+    private func applyAudioAmplification() {
+        engine?.setProperty("af", value: AudioAmplification.mpvFilter(for: audioAmplification))
+    }
     func adjustVolumeByScroll(_ delta: Double) {
         guard delta.isFinite, NSApp.isActive, window?.isKeyWindow == true, !settingsOpen,
               window?.attachedSheet == nil, NSApp.modalWindow == nil else { return }

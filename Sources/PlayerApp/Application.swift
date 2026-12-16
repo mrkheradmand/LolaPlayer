@@ -39,9 +39,9 @@ nonisolated final class PlayerMenu: NSMenu {
     override func performKeyEquivalent(with event: NSEvent) -> Bool {
         let appIsFrontmost = MainActor.assumeIsolated { (NSApp.delegate as? AppDelegate)?.isPlayerAppFrontmost == true }
         guard appIsFrontmost else { return false }
-        let isHorizontalArrow = [123, 124].contains(event.keyCode)
-            || ["\u{f702}", "\u{f703}"].contains(event.charactersIgnoringModifiers ?? "")
-        if isHorizontalArrow, MainActor.assumeIsolated({
+        let isArrow = [123, 124, 125, 126].contains(event.keyCode)
+            || ["\u{f700}", "\u{f701}", "\u{f702}", "\u{f703}"].contains(event.charactersIgnoringModifiers ?? "")
+        if isArrow, MainActor.assumeIsolated({
             (NSApp.delegate as? AppDelegate)?.isEditingText == true
         }) { return false }
         let plainKey = event.charactersIgnoringModifiers?.lowercased()
@@ -240,7 +240,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         if !["Quit Lola Player", "Hide Lola Player", "Close Window"].contains(title) {
             target.available = { [weak self] in
                 guard self?.model.libraryReady == true else { return false }
-                if ["\u{f702}", "\u{f703}"].contains(key), self?.isEditingText == true { return false }
+                if ["\u{f700}", "\u{f701}", "\u{f702}", "\u{f703}"].contains(key), self?.isEditingText == true { return false }
                 if title == "About Lola Player" {
                     let responder = NSApp.keyWindow?.firstResponder
                     return !(responder is NSTextView) && !(responder is NSTextField) && NSApp.modalWindow == nil
@@ -341,6 +341,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         item(audio, "Mute", key: "m") { self.model.toggleMute() }
         item(audio, "Volume Up", key: "\u{f700}", modifiers: []) { self.model.changeVolume(self.model.volume + 5) }
         item(audio, "Volume Down", key: "\u{f701}", modifiers: []) { self.model.changeVolume(self.model.volume - 5) }
+        audio.addItem(.separator())
+        item(audio, "Amplify Sound (+10%)", key: "\u{f700}", modifiers: .option) { self.model.stepAudioAmplification(1) }
+        item(audio, "Reduce Amplification (−10%)", key: "\u{f701}", modifiers: .option) { self.model.stepAudioAmplification(-1) }
+        item(audio, "Reset Amplification (100%)") { self.model.changeAudioAmplification(Double(AudioAmplification.minimumPercent), notifyUser: true) }
+        audio.addItem(.separator())
         audioMenu = submenu(audio, "Audio Track"); audioMenu.delegate = self
         item(audio, "Use External Audio…") { self.model.openPanel(audio: true) }
         let subs = submenu(bar, "Subtitles")
@@ -364,7 +369,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         }
         item(help, "Keyboard Shortcuts") {
             let alert = NSAlert(); alert.messageText = "Keyboard Shortcuts"
-            alert.informativeText = "⌘A — About Lola Player (outside text fields)\n1 — Show full interface\n2 — Media only with progress bar\nSpace — Play / Pause\n← / → — Seek 10 seconds\n↑ / ↓ — Volume\n⌘B — Save bookmark\n⌥B — Save named bookmark\n⇧⌘B — All bookmarks\n⇧⌘H — History\n⌥⌘T — Float on Top while playing\n⌘L — Playlist\n⌘O — Open file\n⌃⌘F — Full screen\n⌘[ / ⌘] — Playback speed\n⌘\\ — Reset speed to 1×\nE / ⇧E — Next / previous frame"
+            alert.informativeText = "⌘A — About Lola Player (outside text fields)\n1 — Show full interface\n2 — Media only with progress bar\nSpace — Play / Pause\n← / → — Seek 10 seconds\n↑ / ↓ — Volume\n⌥↑ / ⌥↓ — Amplify sound (+10% / −10%)\n⌘B — Save bookmark\n⌥B — Save named bookmark\n⇧⌘B — All bookmarks\n⇧⌘H — History\n⌥⌘T — Float on Top while playing\n⌘L — Playlist\n⌘O — Open file\n⌃⌘F — Full screen\n⌘[ / ⌘] — Playback speed\n⌘\\ — Reset speed to 1×\nE / ⇧E — Next / previous frame"
             alert.runModal()
         }
     }

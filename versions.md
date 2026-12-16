@@ -1,5 +1,19 @@
 # Lola Player versions
 
+## 1.30.0 (build 87) — 2026-12-16
+
+### Added
+
+- Added step-by-step sound amplification up to 200% (+10% increments) with speaker-safe dynamic compression and lookahead peak limiting, available from the player bar, Audio menu (⌥↑ / ⌥↓), and a Settings → Playback seek bar showing the current percentage increase.
+
+### Modified
+
+- None.
+
+### Removed
+
+- None.
+
 ## 1.29.1 (build 86) — 2026-12-16
 
 ### Added

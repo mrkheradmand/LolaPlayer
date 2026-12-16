@@ -26,7 +26,7 @@ This is an independent implementation of the core free-player workflow. It is **
 
 | App information | Value |
 | --- | --- |
-| Version | 1.29.1, build 86 |
+| Version | 1.30.0, build 87 |
 | Bundle identifier | `local.lolaplayer.app` |
 | Current packaged architecture | Apple Silicon / arm64 |
 | macOS requirement | macOS 27 or later |
@@ -242,6 +242,7 @@ Scroll vertically over the media area while the player window is active to adjus
 - For A–B looping, set A at the start and B at a later position. Clear/Cancel removes the loop. Opening another file clears its loop points.
 - Choose chapters from **Playback → Chapters** when present. For disc records, **Playback → Choose Disc Title…** selects a DVD title (starting at 1) or Blu-ray playlist index (starting at 0). **Use Longest Disc Title** restores automatic selection. Disc bookmarks retain the selected title as well as the saved second. Frame stepping pauses playback; reverse stepping depends on the source/decoder.
 - Select embedded tracks through **Audio → Audio Track** and **Subtitles → Subtitle Track**.
+- Amplify quiet video sound up to **200%** (`+100%` increase) in **10%** steps using the player bar’s amplification control, **Audio → Amplify Sound (+10%) / Reduce Amplification (−10%)** (**⌥↑ / ⌥↓**), or **Settings → Playback → Sound amplification**. Amplification above 100% applies 32-bit float gain followed by gentle dynamic compression (`acompressor`) and a `-0.45 dBFS` (`limit=0.95`) lookahead peak limiter (`alimiter`) so boosted audio does not hard-clip into laptop speakers. Settings and the player popover show the exact percentage increase (`+0%` to `+100%`) alongside the total level (`100%` to `200%`).
 - Load external files through **Audio → Use External Audio…** or **Subtitles → Add Subtitles from File…**. You can also open/drop supported subtitles while media is loaded.
 - Press **V** to toggle subtitles. Change their size through the Subtitles menu.
 - Settings provides audio/subtitle delay. Positive values delay that stream; steppers use 0.1-second increments over −60 to +60 seconds.
@@ -250,7 +251,7 @@ The engine attempts to find matching external subtitles automatically. Opening s
 
 In full screen, playback controls overlay the media and hide after five seconds of pointer inactivity. Mouse movement, dragging, clicking, or scrolling in the player reveals them and restarts the timer. The pointer also hides after that timeout when it is over the active player; movement restores it. Focus loss, leaving full screen, and quitting restore the pointer. Settings and bookmark-naming dialogs do not hide it. In media-only view, the timeline follows pointer entry and exit in both windowed and full-screen layouts. Exiting full screen restores the windowed controls for the selected view.
 
-The Settings button sits beside the volume slider. Playback buttons turn green and show a pointing-hand cursor on hover, without a background highlight. Small yellow ticks on the seek bar mark the current file’s bookmarks and update when bookmarks change.
+The amplification button (`100%` / `+10%`…`+100%`) and Settings button sit beside the volume slider. Playback buttons turn green and show a pointing-hand cursor on hover, without a background highlight. Small yellow ticks on the seek bar mark the current file’s bookmarks and update when bookmarks change.
 
 Timeline ticks are noninteractive, 2-point-wide yellow lines aligned to the slider track. Only bookmarks within the loaded media’s duration are shown; disc media includes only the selected disc title. Markers update after bookmark additions, edits, and removals, including in full screen and media-only mode.
 
@@ -331,6 +332,7 @@ Space, 1, and 2 require Lola to be the active, frontmost application and its pla
 | Back / forward 10 seconds | ← / → |
 | Previous / next playlist item | ⌘← / ⌘→ |
 | Volume up / down | ↑ / ↓ |
+| Amplify sound (+10% / −10%) | ⌥↑ / ⌥↓ |
 | Mute | ⌘M |
 | Next / previous frame | E / ⇧E |
 | Bookmark current position | ⌘B |

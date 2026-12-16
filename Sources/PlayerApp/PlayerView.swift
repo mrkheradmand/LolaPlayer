@@ -15,8 +15,12 @@ struct VideoSurface: NSViewRepresentable {
     func updateNSView(_ view: LPMpvView, context: Context) {}
 }
 
+// Disambiguate the property wrapper from the macOS 27 SDK macro of the same name.
+private typealias PlayerViewState<Value> = SwiftUI.State<Value>
+
 struct PlayerView: View {
     @Bindable var model: PlayerModel
+    @PlayerViewState private var amplificationPopover = false
     private static let welcomePhoto: NSImage? = {
         let bundled = Bundle.main.url(forResource: "WelcomeNature", withExtension: "png")
         let source = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
@@ -191,6 +195,17 @@ struct PlayerView: View {
             HStack(spacing: 14) {
                 icon(model.muted || model.volume == 0 ? "speaker.slash.fill" : "speaker.wave.2.fill", "Mute", action: model.toggleMute)
                 Slider(value: Binding(get: { model.volume }, set: model.changeVolume), in: 0...100).controlSize(.mini).frame(width: 80).accessibilityLabel("Volume")
+                Button { amplificationPopover.toggle() } label: {
+                    Text(model.audioAmplification > AudioAmplification.minimumPercent ? "+\(AudioAmplification.boostPercent(for: model.audioAmplification))%" : "100%")
+                        .font(.system(size: 11, weight: .medium)).monospacedDigit().frame(minWidth: 36, minHeight: 26)
+                }
+                .buttonStyle(ControlButtonStyle())
+                .foregroundStyle(model.audioAmplification > AudioAmplification.minimumPercent ? Color.blue : Color.secondary)
+                .help("Sound amplification: \(AudioAmplification.increaseSummary(for: model.audioAmplification))")
+                .accessibilityLabel("Sound amplification: \(AudioAmplification.increaseSummary(for: model.audioAmplification))")
+                .popover(isPresented: $amplificationPopover, arrowEdge: .top) {
+                    amplificationControls
+                }
                 icon("slider.horizontal.3", "Playback settings") { model.settingsOpen = true }
                 Spacer(minLength: 5)
                 icon("shuffle", model.shuffle ? "Shuffle: On" : "Shuffle: Off") { model.shuffle.toggle() }
@@ -227,6 +242,46 @@ struct PlayerView: View {
                 icon("list.bullet", "Show playlist and history") { model.sidebar.toggle() }
             }
         }.padding(.horizontal, 18).padding(.vertical, 12)
+    }
+
+    private var amplificationControls: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("Sound Amplification").font(.system(size: 12, weight: .semibold))
+                Spacer()
+                Text(AudioAmplification.increaseSummary(for: model.audioAmplification))
+                    .font(.system(size: 12, weight: .semibold)).monospacedDigit()
+                    .foregroundStyle(model.audioAmplification > AudioAmplification.minimumPercent ? .blue : .secondary)
+            }
+            HStack(spacing: 8) {
+                Button("-10%") { model.stepAudioAmplification(-1) }
+                    .disabled(model.audioAmplification <= AudioAmplification.minimumPercent)
+                Slider(
+                    value: Binding(
+                        get: { Double(model.audioAmplification) },
+                        set: { model.changeAudioAmplification($0) }
+                    ),
+                    in: Double(AudioAmplification.minimumPercent)...Double(AudioAmplification.maximumPercent),
+                    step: Double(AudioAmplification.stepPercent)
+                )
+                .frame(width: 150)
+                .accessibilityLabel("Sound amplification")
+                .accessibilityValue(AudioAmplification.increaseSummary(for: model.audioAmplification))
+                Button("+10%") { model.stepAudioAmplification(1) }
+                    .disabled(model.audioAmplification >= AudioAmplification.maximumPercent)
+            }
+            .controlSize(.small)
+            HStack {
+                Text("Peak-limited to protect speakers")
+                    .font(.caption2).foregroundStyle(.secondary)
+                Spacer()
+                Button("Reset") { model.changeAudioAmplification(Double(AudioAmplification.minimumPercent)) }
+                    .controlSize(.small)
+                    .disabled(model.audioAmplification == AudioAmplification.minimumPercent)
+            }
+        }
+        .padding(12)
+        .frame(width: 280)
     }
 
     private func icon(_ system: String, _ label: String, size: CGFloat = 15, action: @escaping () -> Void) -> some View {
