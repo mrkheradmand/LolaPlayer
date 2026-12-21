@@ -20,7 +20,7 @@
 - Use the smallest meaningful check: `scripts/check.sh metadata`, `core --filter Suite`, or `ui`. Add relevant native checks for interactions/playback. Expand testing for failures, shared behavior, or unresolved risks; use full checks for release preparation. Do not repeat passing checks without a reason.
 - Batch independent inspections. Save verbose logs under `.build/`; return summaries or relevant failure excerpts. Wait 20–30 seconds between build-status checks; keep progress updates within 60 seconds.
 - Prefer low reasoning and Standard speed for routine work; increase reasoning when complexity warrants it. Preserve necessary tests and safety checks.
-- At feature boundaries suggest a fresh conversation using `docs/CODEX-HANDOFF.md`; keep transcripts/progress logs out of instructions. Ask only for missing information that changes the outcome.
+- At the start of a fresh conversation, read `docs/HANDOFF.md` automatically before making changes so the user does not need to ask. At feature boundaries, suggest a fresh conversation using `docs/HANDOFF.md`; keep transcripts/progress logs out of instructions. Ask only for missing information that changes the outcome.
 - For artwork exploration, default to a comparison sheet or a few concepts unless the user requests a number. Separate concept selection from implementation when practical.
 
 ## Prepare release

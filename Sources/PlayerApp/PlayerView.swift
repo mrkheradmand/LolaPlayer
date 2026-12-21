@@ -112,6 +112,12 @@ struct PlayerView: View {
                     }
                     Divider()
                     Button("Open File…") { model.openPanel() }
+                    Button("Open Current in Finder") {
+                        if let url = model.current?.location, url.isFileURL {
+                            NSWorkspace.shared.activateFileViewerSelecting([url])
+                        }
+                    }
+                    .disabled(!(model.current?.location.isFileURL ?? false))
                     Button("Show Playlist") { model.show(.playlist) }
                     Button("Show History") { model.show(.history) }
                     Button("Show Bookmarks") { model.show(.bookmarks) }

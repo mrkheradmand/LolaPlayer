@@ -1,5 +1,19 @@
 # Lola Player versions
 
+## 1.31.0 (build 89) — 2026-12-21
+
+### Added
+
+- Added "Open Current in Finder" below "Open File…" in the player right-click menu to reveal the currently playing local file in Finder.
+
+### Modified
+
+- None.
+
+### Removed
+
+- None.
+
 ## 1.30.1 (build 88) — 2026-12-16
 
 ### Added
